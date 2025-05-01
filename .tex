@@ -1,0 +1,2597 @@
+%tex file, compile to obtain the LaTeXPDF
+
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage[Symbolsmallscale]{upgreek}
+\usepackage[scale=0.85]{geometry}
+
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{stmaryrd}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{matrix,arrows.meta}
+\usepackage{xfrac}
+\usepackage{hyperref}
+\usepackage{tikz-cd}
+
+\makeatletter
+\newcommand{\dotminus}{\mathbin{\text{\@dotminus}}}
+
+\newcommand{\@dotminus}{%
+	\ooalign{\hidewidth\raise1ex\hbox{.}\hidewidth\cr$\m@th-$\cr}%
+}
+\newcommand{\mathleft}{\@fleqntrue\@mathmargin0pt}
+\makeatother
+
+\newcommand{\initialsection}[1]{%
+	\setcounter{section}{-1}
+	\section{#1}
+}
+\newcommand{\initialsubsection}[1]{%
+	\setcounter{subsection}{-1}
+	\subsection{#1}
+}
+\newcommand{\initialsubsubsection}[1]{%
+	\setcounter{subsubsection}{-1}
+	\subsubsection{#1}
+}
+
+\theoremstyle{definition}
+\newtheorem{numberinganchor}{Do not use}
+\setcounter{numberinganchor}{0}
+\newcommand{\newcustomtheorem}[2]{
+	\newtheorem{#1default}[numberinganchor]{#2}
+	\newenvironment{#1}[1]{\begin{#1default}[##1] ~\\}{\end{#1default}}
+	\newenvironment{#1itemize}[1]{\begin{#1default}[##1] \begin{itemize} \item[]}{\end{itemize} \end{#1default}}
+}
+\newcustomtheorem{definition}{Definition}
+\newcustomtheorem{notation}{Notation}
+\newcustomtheorem{terminology}{Terminology}
+\newcustomtheorem{proposition}{Proposition}
+\newcustomtheorem{lemma}{Lemma}
+\newcustomtheorem{theorem}{Theorem}
+\newcustomtheorem{consequence}{Consequence}
+\newcustomtheorem{rewording}{Rewording}
+\newcustomtheorem{axiom}{Axiom}
+\newcustomtheorem{example}{Example}
+\newcustomtheorem{remark}{Remark}
+\newcustomtheorem{question}{Question}
+\newcustomtheorem{exercise}{Exercise}
+\newcustomtheorem{corollary}{Corollary}
+\newcustomtheorem{recall}{Recall}
+
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\nleq}{\nleqslant}
+\renewcommand{\ngeq}{\ngeqslant}
+\renewcommand{\preceq}{\preccurlyeq}
+\renewcommand{\succeq}{\succcurlyeq}
+\renewcommand{\epsilon}{\varepsilon}
+
+\newcommand{\Natural}{\mathbb{N}}
+\newcommand{\Zahl}{\mathbb{Z}}
+\newcommand{\Quotient}{\mathbb{Q}}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\Complex}{\mathbb{C}}
+\newcommand{\Field}{\mathbb{F}}
+\newcommand{\Prime}{\mathbb{P}}
+
+\newcommand{\Lclass}{\mathcal{L}_x ^\text{class}}
+\newcommand{\Lang}{\mathcal{L}}
+\newcommand{\SclassT}{S_x ^\text{class}(T)}
+\newcommand{\SclassL}{S_x ^\text{class}(\mathcal{L})}
+\newcommand{\xmapsfrom}[1]{\mathrel{\reflectbox{$\xmapsto{#1}$}}}
+\newcommand{\Lcont}{\mathcal{L}_x ^\text{cont}}
+\newcommand{\ScontT}{S_x ^\text{cont}(T)}
+\newcommand{\ScontL}{S_x ^\text{cont}(\mathcal{L})}
+\newcommand{\LcontT}{\mathcal{L}_x ^\text{cont}(T)}
+\newcommand{\Scont}{S_x ^\text{cont}}
+\newcommand{\ContPred}{\overline{\mathcal{L}_x ^\text{cont}}(T)}
+
+\newcommand{\id}[1]{\mathrm{id}_{#1}}
+\newcommand{\Id}[1]{\mathrm{Id}_{#1}}
+\newcommand{\Matrix}[2]{\mathrm{M}_{#1}(#2)}
+\newcommand{\GL}[2]{\mathrm{GL}_{#1}(#2)}
+\newcommand{\SL}[2]{\mathrm{SL}_{#1}(#2)}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\deriv}[3][]{\frac{\diff^{#1}#2}{\diff#3^{#1}}}
+\newcommand{\euler}{\mathrm{e}}
+\newcommand{\imaginary}{\mathrm{i}}
+\newcommand{\equivalent}[1]{\underset{#1}{\sim}}
+\newcommand{\inverse}[1]{#1^{-1}}
+\newcommand{\modulo}[1]{\overset{#1}{\equiv}}
+\newcommand{\textor}{\textrm{ ou }}
+\newcommand{\textand}{\textrm{ et }}
+\newcommand{\comma}{,\ }
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\parts}[1]{\mathcal{P}\left( #1 \right)}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\tends}[1]{\xrightarrow[#1 \to +\infty]{}}
+\DeclareMathOperator{\openball}{B_o}
+\DeclareMathOperator{\closedball}{B_c}
+\DeclareMathOperator{\bigo}{O}
+\DeclareMathOperator{\littleo}{o}
+\DeclareMathOperator{\image}{Im}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\MA}{MA}
+\DeclareMathOperator{\dcl}{dcl}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\spec}{Spec}
+\DeclareMathOperator{\tp}{tp^{cont}}
+\DeclarePairedDelimiter\intinterval{\llbracket}{\rrbracket}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+\newcommand{\suchthat}{\ |\ }
+\newcommand{\setsuchthatright}[2]{\left\{#1\ \left|\  #2\right.\right\}}
+\newcommand{\setsuchthatleft}[2]{\left\{\left.#1\ \right|\  #2\right\}}
+
+\newcommand{\ie}{\emph{i.~e. }}
+\newcommand{\underlinecloser}[1]{\underline{\smash{#1}}}
+\newcommand\unnumberedsection[1]{%
+	\section*{#1}%
+	\addcontentsline{toc}{section}{#1}}
+\newcommand\unnumberedsubsection[1]{%
+	\subsection*{#1}%
+	\addcontentsline{toc}{subsection}{#1}}
+\newcommand\unnumberedsubsubsection[1]{%
+	\subsubsection*{#1}%
+	\addcontentsline{toc}{subsubsection}{#1}}
+
+\title{M2 LMFI \\ Continuous and affine logic \\ Course notes}
+\author{Course by Tomás Ibarlucía (\texttt{ibarlucia@math.univ-paris-diderot.fr}) \\ \LaTeX{} transcription by Lucia Boccadifuoco, Matthieu Vermeil, Mehdi Kantas,\\ Alessandro Petetta, Arthur Molina-Mounier and Giacomo Gatti}
+\date{\today}
+
+\begin{document}
+
+	\maketitle
+
+	\tableofcontents
+
+	\newpage
+
+	\unnumberedsection{References}
+
+	\begin{itemize}
+		\item \emph{Continuous Model Theory}, Chang \& Keisler, 1966.
+		\item \emph{Positive model theory and compact abstract theories},  Ben Yaacov, 2002
+		\item \emph{Ultraproducts in analysis}, Henson \& Iovino, 2002
+		\item \emph{Continuous First Order Logic and Local Stability}, Ben Yaacov, \& Usvyatsov.
+		\item \emph{Model Theory for Metric Structures}, Ben Yaacov, Usvyatsov, Berenstein, Henson (survey).
+		\item \emph{Extremal models and directs integrals in affine logic}, Ben Yaacov, Ibarlucía, Tsankov (2024, preprint).
+
+	\end{itemize}
+
+	\initialsection{Reminders about metric spaces}
+
+	\subsection{Pseudometrics and metrics}
+
+	\begin{definition}{Pseudometric space}
+		A pseudometric space \( (X,d) \) is a set \( X \) together with a function \( d : X^2 \to \Real_{\geq 0} \) such that:
+		\begin{itemize}
+			\item \( \forall x, y \in X \comma d(y,x)=d(x,y) \) (symmetry);
+			\item \( \forall x \in X \comma d(x,x)=0 \);
+			\item \( \forall x, y, z \in X \comma d(x,y) \leq d(x,z) + d(z,y) \) (triangle inequality).
+		\end{itemize}
+	\end{definition}
+
+	\begin{definition}{Metric space}
+		A metric space \( (X,d) \) is a pseudometric space such that: \( \forall x,y \in X \comma d(x,y)=0 \implies x=y \).
+	\end{definition}
+
+	\begin{remark}{Metric induced by a pseudometric}
+		If \( (X,d) \) is a pseudometric space, one can define the following equivalence relation: \( x \sim y \iff d(x,y)=0 \). Then there is an induced metric \( \tilde{d} \) on the quotient \( X/\mathord{\sim} \) given by \( \tilde{d}([x],[y])=d(x,y) \).
+	\end{remark}
+
+	\begin{remark}{Similarity between pseudometrics and equivalence relations}
+		The axioms of a pseudometric space are very similar to the axioms of an equivalence relation.
+	\end{remark}
+
+	\subsection{Completeness}
+
+	\begin{definition}{Cauchy sequence}
+		A sequence \( (x_n)_{n \in \Natural} \) in a pseudometric space \( (X,d) \) is Cauchy when:
+		\[ \forall \epsilon \in \Real_{> 0} \comma \exists n \in \Natural \comma \forall k,l \in \Natural_{\geq n} \comma d(x_k,x_l) \leq \epsilon . \]
+	\end{definition}
+
+	\begin{definition}{Completeness}
+		A metric space is complete when all its Cauchy sequences converge to a limit.
+	\end{definition}
+
+	\begin{proposition}{Completion of a metric space}
+		Let \( (X,d) \) be any metric space. Then there exists a complete metric space \( (\widehat{X},\widehat{d}) \) called the completion of \( (X,d) \) such that \( (X,d) \) embeds isometrically in \( (\widehat{X},\widehat{d}) \) with dense image. The completion is unique up to isomorphism fixing all the elements of \( X \).
+	\end{proposition}
+
+	\begin{proof}
+		Consider the set of Cauchy sequences of \( (X,d) \) and quotient it by the following equivalence relation: \( d(x_n,y_n) \ \xrightarrow[n \to +\infty]{} 0\). Then identify each element \( x \) of \( X \) with the constant sequence with value \( x \).
+	\end{proof}
+
+	\begin{definition}{Uniform continuity}
+		A function \( f: (X,d) \to (Y,e) \) between metric spaces is uniformly continuous when:
+		\[ \forall \epsilon \in \Real_{> 0} \comma \exists \delta \in \Real_{> 0} \comma \forall x,y \in X \comma d(x,y) \leq \delta \implies e(f(x),f(y)) \leq \epsilon . \]
+	\end{definition}
+
+	\begin{proposition}{Universal property of the completion}
+		Let \( (X,d) \) be a metric space and \( (\widehat{X},\hat{d}) \) its completion. Then for all uniformly continuous function \( f:(X,d) \to (Y,e) \) where \( (Y,e) \) is complete, there exists a unique uniformly continuous continuation of \( f \) to \( (\widehat{X},\widehat{d}) \)
+	\end{proposition}
+
+	\subsection{Products}
+
+	\begin{remark}{Metric on a product}
+		Let \( (X_i, d_i)_{i \in I} \) be a \textbf{finite} family of metric spaces. Then \( \prod_{i \in I} X_i \) can be endowed with a metric compatible with the product topology (and even with the product uniform structure). For instance, one can take the sum metric \( (x_i)_{i \in I} \mapsto \sum_{i \in I} d_i(x_i,y_i) \) or the max metric \( (x_i)_{i \in I} \mapsto \max_{i \in I} d_i(x_i,y_i) \). These two metrics are invariant under entrywise isometries In this course, when it is not explicitly mentioned, the sum metric is used. Moreover, in most situations, this choice of metric on the product does not matter.
+	\end{remark}
+
+	\subsection{Density character}
+
+	\begin{definition}{Density character}
+		Let \( (X,d) \) be a metric space and \( A \) a subset of \( X \). The density character of \( A \), denoted \( \mathfrak{d} (A) \), is defined to be \( \aleph_0 \) if \( A \) is finite, or the lowest cardinal of a dense subset of \( A \) if \( A \) is infinite.
+	\end{definition}
+
+	\subsection{Continuity moduli}
+
+
+	\begin{definition}{Inverse continuity modulus}
+		An inverse continuity modulus is a function \( \delta: \Real_{\geq 0} \to \Real_{\geq 0} \) such that \( \inverse{\delta}[\{0\}] = \{0\} \).
+	\end{definition}
+
+	\begin{definition}{Inverse continuity modulus respect}
+		A function \( f: (X,d) \to (Y,e) \) between metric spaces is said to respect the inverse continuity modulus \( \delta \) when:
+		\[ \forall \epsilon \in \Real_{> 0} \comma \forall x,y \in X \comma d(x,y) < \delta (\epsilon) \implies e(f(x),f(y))< \epsilon . \]
+	\end{definition}
+
+	\begin{proposition}{Uniform continuity caracterization with inverse continuity modulus}
+		A function \( f: (X,d) \to (Y,e) \) between metric spaces is uniformly continuous if and only if it respects some inverse continuity modulus.
+	\end{proposition}
+
+	\begin{remark}{Convex inverse continuity moduli}
+		If an inverse continuity modulus is convex, then it is continuous at zero and increasing.
+	\end{remark}
+
+	\begin{exercise}{Characterization of inverse continuity modulus respect}
+		Let \( f: (X,d) \to (Y,e) \) be a function between metric spaces and \( \delta \) be an increasing inverse continuity modulus. Then \( f \) respects \( \delta \) if and only if \( \forall x,y \in X \comma \delta(d(f(x),f(y))) \leq d(x,y) \).
+	\end{exercise}
+
+
+	\begin{definition}{Direct continuity modulus}
+		A direct continuity modulus is a function \( \omega: \Real_{\geq 0} \to \Real_{\geq 0} \cup \{+\infty\} \) such that \( \omega(0)=0 \) and \( \omega \xrightarrow[0 ]{} 0 \).
+	\end{definition}
+
+	\begin{definition}{Direct continuity modulus respect}
+		A function \( f: (X,d) \to (Y,e) \) between metric spaces is said to respect the direct continuity modulus \( \omega \) when:
+		\[ \forall x,y \in X \comma e(f(x),f(y)) \leq \omega (d(x,y)) . \]
+	\end{definition}
+
+	\begin{proposition}{Uniform continuity characterization with direct continuity modulus}
+		A function \( f: (X,d) \to (Y,e) \) between metric spaces is uniformly continuous if and only if it respects some direct continuity modulus.
+	\end{proposition}
+
+	\begin{remark}{Smallest respected direct continuity modulus}
+		Given a uniformly continuous function \( f: (X,d) \to (Y,e) \) between metric spaces, the smallest direct continuity modulus it respects is:
+		\[ \omega_f: t \mapsto \sup \setsuchthatright{e(f(x),f(y))}{x,y \in X \comma d(x,y)=t} . \]
+	\end{remark}
+
+	\begin{proposition}{Concave direct continuity modulus}
+		Let \( f: (X,d) \to (Y,e) \) be a uniformly continuous function between metric spaces whose image is bounded. Then \( f \) respects a concave direct continuity modulus.
+	\end{proposition}
+
+	\begin{proof}
+		Let \( \omega_f \) be the smallest direct continuity modulus respected by \( f \). Let then \( \widehat{\omega_f} \) be the concave hull of \( \omega_f \):
+		\[ \widehat{\omega_f}: t \mapsto \inf \setsuchthatright{\phi(t)}{\phi : \Real \to \Real \textrm{ affine} \comma \phi \geq \omega_f} = \inf \setsuchthatright{at+b}{a,b \in \Real \comma \forall t \in \Real \comma at+b \geq \omega_f (t)} . \]
+		The boundedness of the image of \( f \) ensures that \( \widehat{\omega_f} \) takes finite values. It is concave as an infimum of concave functions, and it is actually the smallest concave function above \( \omega_f \). Moreover, by concavity, it is continuous and in particular continuous at zero.
+	\end{proof}
+
+	\begin{definition}{Lipschitz function}
+		Given \( k \in \Real_{\geq 0} \), a function \( f: (X,d) \to (Y,e) \) between metric spaces is said to be \( k \)-Lipschitz when it respects the direct continuity modulus \( t \mapsto kt \).
+	\end{definition}
+
+	\begin{remark}{Characterization of concave direct continuity modulus respect}
+		Respecting a concave direct continuity modulus is equivalent to being in the uniform closure of Lipschitz functions.
+	\end{remark}
+
+	\section{Structures, formulas, theories}
+
+	\begin{remark}{Affine and linear logics}
+		Affine logic used to be called ``linear logic'', but it has nothing to do with the usual linear logic in computer sciences.
+	\end{remark}
+
+	\subsection{Structures}
+
+	\begin{definition}{Metric signature}
+		A metric signature \( \mathcal{L} \) is the data of:
+		\begin{itemize}
+			\item a collection of sorts;
+			\item for each sort \( S \), a metric symbol \( d_S \) and a diameter bound \( b_S \in \Real_{\geq 0} \);
+			\item a collection of predicate and function symbols;
+			\item for each predicate or function symbol \( T \), an arity \( n_T \) which is a finite (possibly empty) sequence of sorts;
+			\item for each predicate symbol \( P \), a compact interval of values \( [a_P,b_P] \subseteq \Real \);
+			\item for each function symbol \( F \), a target sort \( S_F \);
+			\item for each predicate or function symbol \( T \), a concave direct continuity modulus \( \omega_T \).
+		\end{itemize}
+	\end{definition}
+
+	\begin{remark}{Single-sorted metric signature}
+		If the metric signature is single-sorted, one can equivalently consider that the arity of a predicate or function symbol \( n_T \) is just a nonnegative integer.
+	\end{remark}
+
+	\begin{remark}{Concavity condition}
+		The condition that the \( \omega_T \)’s are concave is not important for continuous logic, but is crucial for affine logic.
+	\end{remark}
+
+	\begin{definition}{Metric structure}
+		Given a metric signature \( \mathcal{L} \), an \( \mathcal{L} \)-structure \( M \) is the data of:
+		\begin{itemize}
+			\item for each sort \( S \), a complete metric space \( (M^S,{d_S}^M) \) of diameter at most \( b_S \);
+			\item for each predicate symbol \( P \), a function \( P^M: M^{n_P} \to [a_P,b_P] \) which respects the direct continuity modulus \( \omega_P \) for the sum distance on \( M^{n_P} \) (where \( M^{n_P} = \prod_{i = 0}^{n-1} M^{S_i} \) if \( n_P = (S_0,...,S_{n-1}) \));
+			\item for each function symbol \( F \), a function \( F^M: M^{n_F} \to M^{S_F} \) which respects the direct continuity modulus \( \omega_P \) for the sum distance on \( M^{n_F} \).
+		\end{itemize}
+	\end{definition}
+
+	\begin{remark}{Metric prestructure}
+		By removing the completeness condition in the definition of metric structure, one obtains the notion of metric prestructure. Many basic properties of structures work for prestructures too. However, this is not really a generalization as every prestructure embeds in its completion which is a structure (the interpretations of the symbols are uniformly continuous so they extend uniquely to the completions of the spaces).
+	\end{remark}
+
+	\begin{definition}{Density character of a metric structure}
+		The density character of an \( \mathcal{L} \)-structure \( M \) is defined as: \( \mathfrak{d} (M) \coloneqq \sup_{S \textnormal{ sort of } \mathcal{L}} \mathfrak{d} (M^S) \).
+	\end{definition}
+
+	\subsubsection{Examples}
+
+	\begin{example}{Metric spaces}
+		Any complete bounded metric space is a \( \mathcal{L} \)- structure where \( \mathcal{L} \) contains only one sort with an appropriate diameter bound. Beware that a bounded complete metric space may not be compact, for instance any infinite set with the discrete metric (any two distinct points are at distance \( 1 \)).
+	\end{example}
+
+	\begin{example}{Classical logic structures}
+		Any classical logic structure can be seen as a metric structure by endowing each domain with the discrete metric (two different elements are at distance \( 1 \)) and by interpreting predicates as \( \{0,1\} \)-valued functions.
+	\end{example}
+
+	\begin{example}{Hilbert spaces}
+		A (real) Hilbert space is a real vector space endowed with a symmetric positive non-degenerate bilinear form which is complete for the associated norm. The isomorphism class of a Hilbert space is completely determined by the cardinality of its Hilbert bases (orthonormal families of vectors whose generated subspace is dense). The space \( \ell^2(X) = \setsuchthatright{f \in \Real^X}{\sum |f|^2 < +\infty} \) has Hilbert bases of cardinality \( |X| \) so every Hilbert space is isomorphic to  \( \ell^2(X) \). Since \( \mathfrak{d}(\ell^2(X)) = |X| + \aleph_0 \), the theory of Hilbert spaces is completely categorical (this notion will be defined later).
+		\\
+		However, any non-trivial Hilbert space is unbounded, so how to encode it in a metric structure? There are several choices which turn out to be equivalent (they are pairwise biinterpretable).
+		\begin{itemize}
+			\item Add a sort \( S_n \) for each closed ball \( \closedball (0,n) \) with inclusion function symbols \( \iota_m,n: S_m \to S_n \) (\( m<n \)), sum symbols \( \mathord{+}_n: {S_n}^2 \to S_{2n} \), outer product symbols \( \lambda_{r,n}: S_n \to S_{\ceil{\abs{r}n}} \) and inner product symbols \( \langle \cdot, \cdot \rangle_n: {S_n}^2 \to [-n^2,n^2] \).
+			\item Consider a unique sort for the closed unit ball \( \closedball (0,1) \) with an inner product symbol \( \langle \cdot, \cdot \rangle_n: M^2 \to [-1,1] \), a mean symbol interpreted by \( (x,y) \mapsto \frac{x+y}{2} \) and outer products symbols only for scalars in \( [-1,1] \).
+			\item Consider a unique sort for the closed unit ball or the unit sphere and only an inner product symbol (no other operations).
+		\end{itemize}
+	\end{example}
+
+	\begin{example}{Banach spaces}
+		As for the Hilbert spaces, any non-trivial Banach space is unbounded. The same methods can be used to encode it as a metric structure (by replacing the inner product predicate symbol by a norm predicate symbol). Another option is to consider a unique sort for the closed unit ball and a \( n \)-ary predicate \( P_\lambda \) for each \( n \in \Natural \) and \( \lambda \in \Real^n \) interpreted as \( (x_i) \mapsto \norm{\sum_{i = 0}^{n-1} \lambda_i x_i} \).
+	\end{example}
+
+	\begin{example}{Probability algebras}
+		A probability algebra is a Boolean algebra \( M \) endowed with a function \( \mu: M \to \Real_{\geq 0} \) such that for all \( a,b \in M \), \( \mu(a \vee b) + \mu(a \wedge b) = \mu(a) + \mu(b) \), \( \inverse{\mu}[\{0\}] = \{\bot\} \) and \( \mu(\top) = 1 \). A probability algebra becomes a metric space with the distance \( d(a,b) \coloneqq \mu(a \Delta b) \) where \( a \Delta b \coloneqq (a \vee b) \setminus (a \wedge b) \) and \( a \setminus b \coloneqq a \wedge \bar{b} \).
+		\\
+		Given a probabilized space \( X \), one can consider the set of measurable sets quotiented by the equivalence relation ``\( A \Delta B \) is of measure zero'', which turns out to be a probability algebra \( \MA (X) \). The sigma-additivity of the probability ensures that \( \MA (X) \) is a complete metric space.
+		\\
+		If \( t: X \to Y \) is a measure-preserving function between probabilized spaces (\ie for all measurable \( B \subseteq Y \), \( \mu_X(\inverse{t}[B]) = \mu_Y (B) \)), then \( \inverse{t}: \MA (Y) \to \MA (X) \comma [B]_{\mu_Y} \mapsto [\inverse{t}[B]]_{\mu_X} \) is a well-defined embedding of probability algebras (\ie a measure-preserving boolean embedding, hence it is an isometry). Conversely, if \( X \) and \( Y \) are standard probabilized spaces (\ie isomorphic to a \( [0,r] \sqcup D \) where \( [0,r] \) is endowed with the Lebesgue measure, \( D \) with a discrete measure, and the total measure is \( 1 \)) then every embedding from \( \MA(Y) \to \MA(X) \) is induced by a measure-preserving function from \( X \) to \( Y \). As a consequence, there is a duality between standard probability spaces and separable probability algebras.
+		\\
+		Remark that there is a unique atomless standard probability space which is \( [0,1] \). However, this no longer works for bigger cardinals: let’s endow \( 2 \) with the uniform probability and consider the two probability spaces \( 2^{\aleph_1} \) and \( \frac{1}{2} 2^{\aleph_1} \sqcup \frac{1}{2} 2^{\aleph_0} \). They have the same density character (\( \aleph_1 \)) but they are not isomorphic. As a consequence, the theory of atomless probability spaces is not \( \aleph_1 \)-categorical.
+	\end{example}
+
+	\begin{example}{Group actions on a given metric structures}
+		Let \( \Gamma \) be a discrete group, \( M \) a metric structure and an action \( \alpha \) of \( \Gamma \) on \( M \) (\ie a morphism from \( \Gamma \) to the group of automorphisms of \( M \)). One way of encoding this action is by adding a function symbol \( F_\gamma \) for each \( \gamma \in \Gamma \) interpreted as \( F_\gamma (a) = \alpha(\gamma)(a) \). It is also possible to encode it with two sorts, one for \( M \) and one for \( \Gamma \), with an action symbol from \( \Gamma \times M \) to \( M \). When \( \Gamma = \Zahl \), we have \( \alpha(n) = t^n \) where \( t \) is an automorphism, which is the setting of ergodic theory when \( M \) is a measured space.
+	\end{example}
+
+	\begin{example}{C*-algebras}
+		A Banach algebra is a Banach space and an algebra such that the norm is submultiplicative: for all \( x \) and \( y \), \( \norm{xy} \leq \norm{x} \norm{y} \). A C*-algebra is a Banach algebra endowed with a star operation such that for all \( x \), \( \norm{xx^*}=\norm{x}^2 \). Examples of C*-algebras include endomorphisms of a Banach space with composition, an operator norm and adjunction, or matrices with the transposition (or transconjugation in the complex case) as the star operation. Commutative C*-algebras reduce to the case of continuous functions from a topological space to the real line.
+	\end{example}
+
+	\begin{example}{Tracial von Neumann algebras}
+		Commutative von Neumann tracial algebras reduce to the case of bounded measurable functions from a topological space to the real line.
+	\end{example}
+
+	\subsection{The Stone-Weierstrass theorem and its cousins}
+
+	\begin{remark}{Properties of real-valued continuous functions}
+		Let \( X \) be a compact Hausdorff topological space, and let \( \mathcal{C}(X) \) be the space of continuous functions from \( X \) to \( \Real \) endowed with the supremum norm. Then \( \mathcal{C}(X) \):
+		\begin{itemize}
+			\item is a Banach unitary algebra;
+			\item is an ordered vector space (a vector space with an order such that \( x \leq y \implies x+z \leq y+z \) and \( x \leq y \implies \forall \lambda \in \Real_{\geq 0} \comma \lambda x \leq \lambda y \));
+			\item is a vector lattice (with the pointwise minimum and maximum, for instance \( (f \vee g)(x) = \max (f(x),g(x)) \));
+			\item has its multiplicative unit \( 1: x \mapsto 1 \) be an order unit, \ie \( \forall f \in \mathcal{C}(X) \comma \exists n \in \Natural \comma f \leq n 1 \);
+			\item is Archimedian (for all \(f \nleq 0 \), the set \( \Natural f \) has no upper bound).
+		\end{itemize}
+	\end{remark}
+
+	\begin{terminology}{Point separation}
+		A subset \( A \) of \( Y^X \) is said to separate points when for all \( x \neq x^\prime \in X \), there exists \( f \in A \) such that \( f(x) \neq f(y) \).
+	\end{terminology}
+
+	\begin{theorem}{Stone-Weierstrass, Boolean algebra version}
+		Let $X$ be a compact, Hausdorff, zero-dimensional space (i.e admitting a basis of clopen sets).
+		Let $A\subseteq Clopen(X)$ be a boolean subalgebra of the boolean algebra of clopen subsets of $X$ that separates points of $X$ (i.e for all $x, y\in X$ there exists $U\in A$ such that $x\in U$ and $y\in X\setminus U$).\\
+		Then $A=Clopen(X)$.
+	\end{theorem}
+
+	\begin{proof}
+		Let $V\in Clopen(X)$ and fix $y \notin V$. for each $x\in V$, take $U_{x,y}\in A$ such that $x\in U_{x,y} $ and $y\notin U_{x,y}$.\\
+		Then $V\subseteq \bigcup_{x\in V}U_{x,y}$, and since $V$ is closed and $X$ is compact, we can take a finite subcover: there are $x_0, x_1, ..., x_{n-1}\in V$ such that $V\subseteq \bigcup_{i<n}U_{x_i,y}:=U_y\in A$.\\ We note that $y\notin U_y$ because for all $x\in V, y\notin U_{x,y}$.\\ Now we let $y$ vary: we have that $X\setminus V\subseteq \bigcup_{y\in X\setminus V} X\setminus U_y$. \\$V$ and $U_y$ (where $y\in X\setminus V$) are clopen. In particular, $X\setminus V$ is compact and $X\setminus U_y$ is open. So there are some $y_0, y_1, ...y_{m-1}\in X\setminus  V$ such that $X\setminus V\subseteq \bigcup_{j<m} X\setminus U_{y_j}$.\\
+		Let $U=\bigcap_{j<m}U_{y_j}\in A$. Then $V \subseteq U$ and $x\setminus V \subseteq X\setminus U$ so $V=U\in A$.
+	\end{proof}
+
+	\begin{theorem}{Stone-Weierstrass, vector lattice version}
+		Let \( X \) be a compact Hausdorff topological space and \( A \) a unitary vector sublattice of \( \mathcal{C}(X) \) (\ie a vector subspace containing the constant functions and stable by pointwise minimum ($\wedge)$ and maximum ($\vee$) ) that separates points. Then \( A \) is dense in \( \mathcal{C}(X) \).
+	\end{theorem}
+
+	\begin{proof}
+		We first note that given two distinct elements $x,y\in X$, and $s,t\in \Real$, we can produce $g\in A$ such that $g(x)=s$ and $g(y)=t$: it suffices to take $g_0\in A$ such that $g_0(x)\neq g_0(y)$ and set $g= s+\frac{t-s}{g_0(y) - g_0(x)}(g_0-g_0(x))$, which is in $A$ since $A$ is a vector subspace.\\ Let now $f\in\mathcal{C}(X)$. for each $x, y\in X$, take $g_{x, y}\in A$ such that $g_{x, y}(x)=f(x)$ and $g_{x, y}(y)=f(y)$.\\
+		Fix $\epsilon>0$ and let $U_{x,y}=\setsuchthatright{z\in X}{g_{x,y}(z)<f(z)+\epsilon}$.\\
+		Since $g_{x,y}$ and $f$ are continuous, $U_{x,y}$ is open and $x\in U_{x,y}$.\\
+		$X=\bigcup_{x\in X} U_{x,y}$ and by compactness, there are $x_0, x_1, ..., x_{n-1}\in X$ such that $X=\bigcup_{i<n} U_{x_i,y}$.
+		\\Put $g_y:=\bigwedge_{i<n}g_{x_i,y}$ . It is in $A$ since $A$ is a sublattice.\\
+		We note that $g_y(y)=f(y)$ and that $g_y<f+\epsilon$ ($\star \star$) because $X=\bigcup_{i<n} U_{x_i,y}$.\\
+		Let now $V_y=\setsuchthatright{z\in X}{g_{x,y}(z)>f(z)-\epsilon}$. As before, it is open, and since $\forall y \in V_y$,  $ g_y(y)=f(y) $, we have that $X=\bigcup_{y\in X} V_y$. By compactness, there are $y_0, y_1, ..., y_{m-1}\in X$ such that $X=\bigcup_{j<m} V_{y_j}$ ($\star$).\\
+		Put $g:=\bigvee_{j<m}g_{y_j}\in A$. \\
+		Then $f-\epsilon < g< f+\epsilon$ .   The first inequality holds by  ($\star$), and the second holds by ($\star \star$) applied to each $y\in X$.\\
+		We obtain that $\norm{f-g}_{\infty}<\epsilon$.
+	\end{proof}
+
+	\begin{theorem}{Stone-Weierstrass, real version}
+		Let \( X \) be a compact Hausdorff topological space and \( A \) a unitary subalgebra of \( \mathcal{C}(X) \) that separates points. Then \( A \) is dense in \( \mathcal{C}(X) \).
+	\end{theorem}
+
+	\begin{proof}
+		By the vector lattice version of the Stone-Weierstrass theorem, it suffices to show that \( \overline{A} \) (the adherence of \( A \)) is a vector sublattice, \ie that it is stable by pointwise minimum or maximum. But for any \( s \) and \( t \) in \( \Real \):
+		\[ s \vee t = \frac{s + t + \abs{s-t}}{2} \comma s \wedge t = \frac{s + t - \abs{s-t}}{2} . \]
+		So it is enough to prove that if \( f \in \overline{A} \), then \( \abs{f} \in \overline{A} \). But since \( \abs{f} = \sqrt{f^2} \), it is enough to show that if \( f \) is nonnegative and in \( \overline{A} \), then \( \sqrt{f} \in \overline{A} \). By compacity of \( X \), we may scale \( f \) by a scalar and thus assume without loss of generality that \( f \leq 1 \). Then:
+		\[ \sqrt{f} = \sqrt{1 - (1 - f)} = 1 - \sum_{n = 1}^{+ \infty} a_n (1-f)^n \]
+		where \( a_n = \frac{2^{1-2n}}{n-1} \binom{2n-2}{n} \); this Taylor series converges uniformly on \( [0,1] \). So for all \( \epsilon > 0 \), there exists \( k \in \Natural \) such that \( \norm{\sqrt{f} - \left(1 - \sum_{n = 1}^k a_n (1 - f)^n\right)}_\infty \leq \epsilon \).
+	\end{proof}
+
+	\begin{consequence}{Stone-Weierstrass, polynomial version}
+		Let \( (K_i)_{i\in I} \) be a \textbf{finite} family of compacts of \( \Real \). Then \( \Real [(X_i)_{i \in I}] \) is dense in \( \mathcal{C} (\prod_{i \in I} K_i) \).
+	\end{consequence}
+
+	\begin{theorem}{Stone-Weierstrass, order-unit space version}
+		Let \( E \) be a locally convex topological vector space (\ie zero has a suitable neighborhood basis, \ie the topology is induced by a family of seminorms…). Let \( X \) be a compact and convex subset of \( E \) and let \( \mathcal{A}(X) \) be the space of continuous and affine functions from \( X \) to \( \Real \) (continuous functions that commute with convex combinations). Let \( L \) be a vector subspace of \( \mathcal{A}(X) \) that contains \( 1 \) and separates points. Then \( L \) is dense in \( \mathcal{A}(X) \) for the supremum norm.
+	\end{theorem}
+
+	\subsection{Formulas}
+
+	\begin{definition}{Continuous formulas}
+		Let \( \mathcal{L} \) be a metric signature and a family \( (V_S)_{S \text{ sort of } \mathcal{L}} \) of infinite pairwise-disjoint sets of variables.
+		\begin{itemize}
+			\item \( \mathcal{L} \)-terms and their target sort are defined inductively like in classical logic (variables are terms, and any function symbol applied to terms with suitable sorts is also a term).
+			\item Atomic formulas are defined like in classical logic, with the distance symbol \( d_S \) instead of the equality symbol of each sort.
+			\item Continuous \( \mathcal{L} \)-formulas are defined inductively.
+			\begin{itemize}
+				\item Atomic formulas are continuous formulas.
+				\item If \( (\phi_k)_{0 \leq k < n} \) is a family of continuous formulas and if \( u \) is a continuous function from \( \Real^n \) to \( \Real \), then \( u(\phi_0,...,\phi_{n-1}) \) is a continuous formula (continuous connectives).
+				\item If \( \phi \) is a continuous formula and \( x \) is a variable symbol then \( \sup_x \phi \) and \( \inf_x \phi \) are continuous formulas (quantificators).
+			\end{itemize}
+		\end{itemize}
+	\end{definition}
+
+	\begin{remark}{Continuous connectives restriction}
+		One may restrict the continuous connectives to the constant function of value \( 1 \), real or rational-valued scalar multiplication, sum, and product or minimum or maximum. Indeed, by the Stone-Weierstrass theorems, this is enough to generate all formulas up to uniform density because of the diameter bounds of the metric signature which ensure compactness.
+	\end{remark}
+
+	\begin{remark}{}
+		Some important connnectives are $\varphi \dotminus \psi :=\max(\varphi-\psi, 0)$, which is a bit similar to the classical implication, and $\abs{\varphi}$.
+	\end{remark}
+
+	\begin{definition}{Affine  formulas}
+		They are defines inductively in the same manner, only that the connectives are restricted to affine functions $u: \Real^n \rightarrow \Real$ (ie functions of the form $\bar{x}\mapsto\sum_{i<n}\lambda_i x_i + r$, where $\lambda_i ,r$ are reals .\\ The quantifiers are the same.
+		In particular, every affine formula is a continuous formula. Free variables of a formula are defined in the usual manner.
+	\end{definition}
+
+
+	Given a tuple $x=(x_i : i\in I)$ of variables, we will denote by $\mathcal{L}^{\text{\text{cont}}}_{x}$ (resp. $\mathcal{L}^{\text{\text{aff}}}_{x}$) the set of continuous (resp. affine) $\mathcal{L}$-formulas whose free variables are among the variables in $x$.
+
+	To say that $\varphi\in \mathcal{L}^{\text{\text{cont}}}_{x}$, we sometimes write $\varphi(x)$. A formula is closed if it has no free variables.\\
+
+	Given an $\mathcal{L}$-structure $M$ and a tuple $x$, let us denote by $M^x$ the product $\prod _{i\in I}M^{S_i}$ where $S_i$ is the sort of $x_i$.
+
+	Every formula  $\varphi\in \mathcal{L}^{\text{\text{cont}}}_{x}$ induces a function $\varphi^M:M^x\rightarrow\Real$ (the interpretation of $\varphi$ in $M$) defined in the obvious manner inductively.
+
+	Eg for quantifiers, if $\varphi=\varphi(x,y)$, we have \[ \left( \inf_{\substack{y}}\varphi \right)^M(a):=\inf\setsuchthatright{\varphi^M(a,b)}{b\in M^y} \] and \[ \left( \sup_{\substack{y}}\varphi \right)^M(a):=\sup\setsuchthatright{\varphi^M(a,b)}{b\in M^y} \]
+
+	Every $\mathcal{L}$-term $t=t(x)$ induces a function $t^M:M^x\rightarrow M^{S_t}$ where $S_t$ is the target sort of $t$.
+
+	The interpretations of the formulas and of the terms are always uniformly continuous, and, in the case of formulas, take values in a compact interval of $\Real$. Moreover, a modulus of unifrom continuity (and a value interval, in the case of formulas) can be computed syntactically from the data of the signature and the syntactic ``tree'' of the formula/term, so that they don't depend on a particular structure $M$.
+
+	\begin{remark}{}
+		If $\varphi$ is a closed formula, then $\varphi ^M \in \Real$.
+	\end{remark}
+
+	\begin{definition}{Substructures}
+		Let $N$ be an $\mathcal{L}$-structure. A substructure of $N$ is an $\mathcal{L}$-structure $M$ such that:
+		\begin{itemize}
+			\item for any sort $S$, $(M^S, d^M_S)$ is a metric subspace of $(N^S, d^N_S)$, ie $M^S \subseteq N^S$ and $d^M_S(x,y)=d^N_S(x,y)$ for all $x,y\in M^S$.
+			\item for any predicate or function symbol $s$, the interpretation $s^M$ is the restriction of the interpretation $s^N$: $s^M=s^N|_{M^{n_s}}$
+		\end{itemize}
+
+		In this situation, we write $M\subseteq N$.
+	\end{definition}
+
+	\begin{remark}{}
+		A substructure $M$ of $N$ is entirely determined by its underlying domain $M^S\subseteq N^S$ for each sort $S$. The underlying domains of substructures are precisely the closed subsets (closed in each sort, needed for completeness) closed under the interpretation of all function symbols.
+	\end{remark}
+
+	\begin{definition}{Elementary substructures}
+		A substructure $M\subseteq N$ is elementary (resp. affine) if $\varphi^M(a)=\varphi^N(a)$ for every $\varphi\in \mathcal{L}^{\text{\text{cont}}}_x$ (resp. $\varphi\in \mathcal{L}^{\emph{\text{\text{aff}}}}_x$) and every $a \in M^x$.
+
+		In this case, we write $M\preceq^{\text{\text{cont}}} N$ (resp. $M\preceq^{\text{\text{aff}}} N$).
+	\end{definition}
+
+	\begin{definition}{Embeddings and elementary embeddings}
+		More generally, a (sort by sort) function $f: M\rightarrow N$ between two $\mathcal{L}$-structures $M$ and $N$ (ie $f=\{f_S\}_S$, $f_S: M^S\rightarrow N^S$) is an embedding of $\mathcal{L}$-structures if it is isometric in each sort, it commutes with interpretations of function symbols ($f(F^M(a))=F^N(f(a))$) and preserves the interpretations of the predicate symbols ($P^M(a)=P^N(f(a))$). Equivalently, $\varphi^M(a)=\varphi^N(f(a))$ for every atomic formula $\varphi(x)$ and every $a\in M^x$.
+
+		A surjective embedding is an isomorphism.
+
+		If this holds for every $\varphi\in\mathcal{L}^{\text{\text{cont}}}_{x}$ (resp. $\varphi\in\mathcal{L}^{\text{\text{aff}}}_{x}$), we say $f$ is an elementary (resp. affine) embedding.
+	\end{definition}
+
+	\begin{definition}{Elementary equivalence}
+		We say $M$ and $N$ are elementarily (resp. affinely) equivalent if $\varphi^M=\varphi^N$ for every closed formula $\varphi\in\mathcal{L}^{\text{\text{cont}}}_{\varnothing}$ (resp. $\varphi\in\mathcal{L}^{\text{\text{aff}}}_{\varnothing}$).
+	\end{definition}
+
+	\begin{proposition}{Tarski-Vaught}
+		Let $M$ be an $\mathcal{L}$-structure, $A\subseteq M$ a closed subset (\ie closed in each sort). Then $A$ is the domain of an elementary substructure of $M$, $A\preceq^{\text{\text{cont}}} M$, if and only if for every continuous formula $\varphi(x,y)$ with $x$ a single variable and for a dense set of tuples $b\in A^y$,
+		\begin{equation}
+			\left( \inf_{x} \varphi(x,b) \right)^M = \inf_{a\in A} \varphi^M (a,b)
+		\end{equation}
+
+		Similarly in affine logic, we have $A\preceq^{\text{\text{aff}}}M$ if and only if (1) holds for every $\varphi(x,y)\in\mathcal{L}^{\text{\text{aff}}}_{xy}$.
+	\end{proposition}
+
+	\begin{proof}
+		We show that (1) implies $A \preceq M$ (the other implication is obvious).
+
+		The inequality $(\inf_{x} \varphi(x,b))^M \leq \inf_{a\in A} \varphi^M(a,b)$ always holds : indeed $(\inf_{x} \varphi(x,b))^M = \inf_{a \in M} \varphi^M (a,b) \leq \inf_{a\in A} \varphi^M(a,b)$ because $A \subseteq M$.
+
+		Let us show the other inequality. We first note that $A$ is closed under the interpretations of the function symbols (this will show that $A$ is a substructure).
+
+		Indeed, say $F\in \mathcal{L}$ is a function symbol. Then for every $b$ in some dense suset $B \subseteq A^{n_F}$
+
+		\[ \inf_{a \in A^x}d(F^M(b), a) = \left( \inf_xd(F(b), x) \right)^M = 0 \] where $A^x=A^{S_F}$.
+
+		The first equality holds by (1), the second is true because $M$ is a structure, so there is some $m\in M^x$ such that $m=F^M(b)$. So, for every $b\in B$, $F^M(b)\in \overline{A^x}=A^x$ since $A^x$ is closed.
+
+		Now if $b\in A^{n_F}$ is arbitrary, there is a sequence $(b_n)_n\in B^{\Natural}$ such that $b_n\rightarrow b$. Since $F^M$ is continuous, $F^M(b_n)\rightarrow F^M(b)$. So $F^M(b)\in \overline{A^x}=A^x$.
+
+		So $A$ is a substructure of $M$. In particular $\varphi ^A (a)= \varphi^M(a)$ for every atomic formula $\varphi\in\mathcal{L}_x$ (more generally quantifier free) and every $a\in A^x$.\\
+
+		Now we show, by induction on the complexity of $\varphi$ that :
+		\begin{equation}
+			\forall a\in A, \hspace{5mm}\varphi^A(a)=\varphi ^M(a)
+		\end{equation}
+
+		Preservation by connectives is obvious. Now suppose (2) holds for $\psi(x,y)$ where $x$ is a single variable, let $\varphi(y)=\inf_{\substack{x}}\psi(x,y)$.
+
+		Then by (1), $\varphi^M(b)=\inf_{a\in A}\psi^M(a,b)$ for every $b$ in a dense subset $B\subseteq A^y$.
+
+		But $\psi^M(a,b)=\psi^A(a,b)$ by induction hypothesis.
+
+		So $\varphi^M(b)=\inf_{a\in A^x}\psi^A(a,b)=\varphi^A(b)$.
+
+		By continuity of $\varphi^M$ and $\varphi^A$, and density of $B$, $\varphi^M(b)=\varphi^A(b)$ for every $b\in A^y$.
+	\end{proof}
+
+	\begin{remark}{}
+		Since $\sup S= -\inf (-S)$, we could have replaced (1) with \[ \left( \sup_{x} \varphi(x,b) \right)^M = \sup_{a\in A} \varphi^M(a,b)\]
+	\end{remark}
+
+	\begin{theorem}{Downward Löwenheim-Skolem}
+		Let $M$ be an $\mathcal{L}$-structure and $A\subseteq M$ be any subset. Then $M$ admits an elementary (in particular affine) substructure $N\preceq M$ such that $A\subseteq N$ and $\mathfrak{d} (N)\leq \mathfrak{d}(A)+ \abs{\mathcal{L}}$.
+	\end{theorem}
+
+	\begin{proof}
+		If $\mathfrak{d}(M)<\abs{\mathcal{L}}$, we may take $N:=M$.\\
+		If $\mathfrak{d}(M)\geq\abs{\mathcal{L}}$, we can assume, up to enlarging $A$, that $\mathfrak{d}(A)\geq\abs{\mathcal{L}}$ (replace $A$ by $A'$ such that $A\subseteq A'$ and $\mathfrak{d}(A'):=\abs{\mathcal{L}}$).\\
+		We build a sequence $(A_n: n\in \Natural)$ of subsets of $M$ such that :
+		\begin{enumerate}
+			\item $A_0=A$
+			\item $\mathfrak{d}(A)\leq\mathfrak{d}(A)+\abs{\mathcal{L}}$
+			\item for every $\epsilon>0$, every $\varphi(x,y)\in\mathcal{L}_{xy}^{\text{\text{cont}}}$ and every tuple $b\in A^y_n$, there is $a\in A_{n+1}^x$ such that
+			\begin{enumerate}
+				\item $A_0=A$
+				\item $\mathfrak{d}(A)\leq\mathfrak{d}(A)+\abs{\mathcal{L}}$
+				\item for every $\epsilon>0$, every $\varphi(x,y)\in\mathcal{L}_{xy}^{\text{\text{cont}}}$ and every tuple $b\in A^y_n$, there is $a\in A_{n+1}^x$ such that
+				\[\varphi^M(a,b)<(\inf_x\varphi(x,b))^M+\epsilon\]
+				ie
+
+				\[ \inf_{a\in A_{n+1}^x}\varphi^M(a,b)=(\inf_x\varphi(x,b))^M\]
+			\end{enumerate}
+		\end{enumerate}
+
+		Indeed to ensure the last point it is enough to add a witness $a_{\epsilon,\varphi,b}$ for each rational $\epsilon>0$, each formula $\varphi$ built using only $\mathbb{Q}$-linear combinations, $\wedge$, $\vee$, $1$ and each $b$ in a dense subset of $A_n^y$ of size $\mathfrak{d}(A_n)\leq \mathfrak{d} (A) + \abs{\mathcal{L}}$ and let $A_{n+1}:=A_n\cup(a_{\epsilon,\varphi,b})_{\epsilon\varphi,b}$ for the parameters we have just described.\\
+		This gives $\aleph_0\cdot(\abs{\mathcal{L}}+\aleph_0)\cdot(\mathfrak{d}(A)+\abs{\mathcal{L}})=(\mathfrak{d}(A)+\abs{\mathcal{L}})$ many witnesses which allows us to ensure 1.\\
+		Finally we take $N:= \overline{\bigcup_{n\in\Natural}A_n}\subseteq M$ (closure in each sort).\\
+		We have $\mathfrak{d}(N)\leq \sup_n\mathfrak{d}(A_n)\leq\mathfrak{d}(A)+\abs{\mathcal{L}}$ by 2.\\
+		Then by construction for every $\varphi(x,y)$ and every $b\in (\bigcup_{n\in\Natural}A_n)^y$ we have \[ \inf_{a\in N^x}\varphi^M(a,b)=(\inf_x\varphi(x,b))^M\] By the Tarski-Vaught theorem $N\preceq^{\text{\text{cont}}}M$ and $\mathfrak{d}(N)\leq \mathfrak{d}(A)+\abs{\mathcal{L}}$, as desired.
+	\end{proof}
+
+	\begin{definition}{Chains}
+		Let $(M_i: i\in I)$ be a family of $\mathcal{L}$-structures indexed by a directed set $(I,\leq)$ (ie a partially ordered set where for all $x,y\in I$, there is some $z\in I$ such that $x,y\leq z$).\\ Suppose that $M_i\subseteq M_j$ for all $i\leq j$. Then we say that $(M_i: i\in I)$ is a directed family of structures (a chain, if $I$ is totally ordered).
+	\end{definition}
+
+	\begin{definition}{Direct limit of $\mathcal{L}$-structures}
+		The direct limit (or union) of the directed family described above is the $\mathcal{L}$-structure $M$ whose domain is the completion of the union of the domains of the $M_i$ (in each sort): $M:=\overline{\bigcup_{n\in I}M_i}$ , and whose interpretations of the symbols $s\in\mathcal{L}$ are the unique extensions by continuity of the unions of the interpretations in each $M_i$: $s_{M_i}:=\cup s^{M_i}$.\\ Equivalently it is the unique structure on this domain such that $s^M\restriction M_i^{n_s}=s^{M_i}$ for all $i\in I$ and for all $s\in\mathcal{L}$.
+	\end{definition}
+
+	\begin{definition}{Direct limit of $\mathcal{L}$-structures}
+		The direct limit (or union) of the directed family described above is the $\mathcal{L}$-structure $M$ whose domain is the completion of the union of the domains of the $M_i$ (in each sort): $M:=\overline{\bigcup_{n\in I}M_i}$ , and whose interpretations of the symbols $s\in\mathcal{L}$ are the unique extensions by continuity of the unions of the interpretations in each $M_i$: $s_{M_i}:=\cup s^{M_i}$.\\ Equivalently it is the unique structure on this domain such that $s^M\restriction M_i^{n_s}=s^{M_i}$ for all $i\in I$ and for all $s\in\mathcal{L}$.
+	\end{definition}
+
+	\begin{proposition}{Tarski's chain lemma}
+		Let $(M_i: i\in I)$ be a directed family of $\mathcal{L}$-structures. Suppose that $M_i\preceq^{\text{\text{cont}}} M_j$ or all $i\leq j$. Then $M_j\preceq^{\text{\text{aff}}} \overline{\bigcup_{i\in I} M_i}$ for all $i\in I$.
+	\end{proposition}
+
+	\begin{proof}
+		We proceed by induction on the complexity of the formula $\varphi$  that :
+		\begin{equation}\label{equ}
+			\forall i\in I, \forall a\in M_i^x, \varphi^{M_i}(a)=\varphi^M(a)\tag{$*_\varphi$}
+		\end{equation}
+
+		( \ref{equ}) holds for atomic formulas $\varphi$ by construction of $\overline{\bigcup_{i\in I}M_i}$.\\
+		If $(*_{\varphi_0}),...,(*_{\varphi_{n-1}})$ hod and $u:\Real ^n \rightarrow \Real$ is a connective then clearly $(*_{u(\varphi_0,...,\varphi_{n-1})})$ holds.\\
+		If $(*_\psi)$ holds for $\psi=\psi(x,y)$ and $x$ is a single variable and $\varphi(y)=sup_x\psi(x,y)$.
+
+		Let $i\in I, b\in M_i$.
+
+		Then: \[\varphi^{M_i}(b)=\sup_{a\in M_i^x}\psi ^{M_i}(a,b)=\sup_{a\in M_i^x}\psi ^{M}(a,b)\leq \sup_{a\in M^x}\psi ^{M}(a,b)\]
+
+		Where the second equality holds by $(*_\psi)$. We want to show that other inequality holds, ie that :
+		\[\forall \varepsilon>0, \exists a\in M_i^x \hspace{3mm} \psi^M(a,b)>\varphi^M(b)-2\varepsilon\]We know that there is some $a'\in M_j^x$ such that $\psi^M(a',b)>\varphi^M(b)-\varepsilon$ for some $j\in I$ (because $\bigcup M_i$ is dense in $M$). We may assume that $j\geq i$, otherwise there would be some $k\in I, k\geq i,j$ such that $a'\in M_j\preceq  M_k$ and we may choose $j:=k$.\\
+
+		By $(*_\psi)$ , we have $\psi(a',b)^M=\psi(a',b)^{M_j}$, and as $M_i\preceq M_j$, we obtain:
+
+		\[(\sup_x\psi(x,b))^{M_i}=\sup_x\psi(x,b))^{M_j}\geq \psi^{M_j}(a',b)\]
+
+		So there is $a\in M_i^x$  such that \[\psi^{M}(a,b)=\psi^{M_i}(a,b)> \psi^{M_j}(a',b)-\varepsilon=\psi^{M}(a',b)-\varepsilon>\varphi^M(b)-2\varepsilon\] as we wanted.
+	\end{proof}
+
+	\begin{definition}{Direct convex combinations of structures}
+		Let $\lambda_0,...,\lambda_{n-1}$ be non-negative real numbers with $\sum_{i<n}\lambda_i=1$ and $M_0, ..., M_{n-1}$ be $\mathcal{L}$-structures.
+
+		The direct convex combination of the structures $(M_i: i<n)$ with coefficients $(\lambda_i: i<n)$ is the $\mathcal{L}$-structure $M:=\bigoplus_{i<n}\lambda_i M_i$ defined as follows:
+		\begin{itemize}
+			\item For each sort $S$, $M^S=\prod_{i<n}M^S_i$
+			\item For each  function symbol $F$ and $a\in M^{n_F}:=\prod_{i<n}M_i^{n_F}$, $F^M(a)=(F^{M_i}(a_i))_{i<n}$
+			\item For each predicate symbol $P$ (and for the metric symbols $d_S$) and $a\in M^{n_P}$ , $P^M(a)= \sum_{i<n}\lambda_i P^{M_i}(a_i)$
+		\end{itemize}
+
+		We may denote the elements $a\in M=\bigoplus\lambda_i M_i$ as $a=\bigoplus_{i<n}\lambda_i a_i$.
+	\end{definition}
+
+	This definition has no equivalent in classical logic.
+
+	\begin{remark}{}
+		$\frac{1}{2}M_0 \oplus \frac{1}{2}M_1 \neq \frac{1}{2}M_1 \oplus \frac{1}{2}M_0 $.
+	\end{remark}
+
+	\begin{remark}{}
+		$M:=\bigoplus_{i<n}\lambda_i M_i$ is indeed an $\mathcal{L}$-structure: for instance $P^{M_i}(a_i)=\sum_{i<n}P^{M_i}(a_i)\in [a_P, b_P]$ because $[a_P, b_P]$ is  convex. For the same reason, the diameters in the language are respected. We may also check that $P$ respects the right continuity modulus :
+		\begin{align*}
+			\abs{P^M(a)-P^M(b)} &\leq \sum_{i<n}\lambda_i\abs{P^{M_i}(a_i)-P^{M_i}(bi)}&& \text{(triangular inequality)}\\
+			&\leq \sum_{i<n}\lambda_i \omega_P(d^{M_i}(a_i, b_i)) \\
+			& \leq \omega_P \sum_{i<n}\lambda_i d^{M_i}(a_i, b_i)) && \text{because $\omega_P$ is concave}\\
+			&=\omega_P(d^M(a,b))
+		\end{align*}
+
+		and $d^M$ is complete.
+	\end{remark}
+
+	\begin{example}{}
+		Let $\Omega_0=(X_0, \mu_0)$ and $\Omega_1=(X_1, \mu_1)$ be two probability spaces. One can construct for any $\lambda \in [0, 1]$ a probability space $(X, \mu)$ by $X= X_0\sqcup X_1$ and $\mu(A)= \lambda \mu_0 (A\cap X_0) + \mu_1 ( a\cap X_1)$. Then if $M_0, M_1, M$ are the probability algebras of $\Omega_0,\Omega_1$ and $(X, \mu)$   respectively, then we may canonically identify $M=\lambda M_0 \oplus (1-\lambda) M_1$.
+	\end{example}
+
+	\begin{proposition}{Bagheri's \L o\'{s}'s theorem for direct convex combinations}
+		Let $\lambda_i\geq 0$ be such that $\sum_{i<n}\lambda_i=1$. Let $(M_i :i<n)$ be $\mathcal{L}$-structures, $M:=\bigoplus_{i<n}\lambda_i M_i$.
+
+		Then for every affine formula $\varphi\in\mathcal{L}_x^{\text{\text{aff}}}$ and every $a\in M^x$, say $a=\bigoplus_{i<n}\lambda_i a_i$, we have :
+		\begin{equation}\label{3}
+			\varphi^M(a)=\sum_{i<n}\lambda_i\varphi^{M_i}(a_i)
+		\end{equation}
+	\end{proposition}
+
+	\begin{proof}
+		Firstly, one sees by induction on terms that $t^M(a)=\oplus_{i<n}\lambda_i t^{M_i}(a_i)$.
+
+		If $\varphi$ is atomic, then there is some predicate $P$ (or distance symbol, again denoted $P$ to simplify notations) such that $\varphi=Pt_0...t_{m-1}$, and $\varphi^M(a)=P^M(t_0^M(a), ..., t^M_{m-1}=\sum_{i<n}\lambda_i P^{M_i}(t_0^{a_i}, ..., t_{m-1}^{M_i}(a_i))$, by definition  of the interpretation of $P$ in $M$. Thus (\ref{3}) holds for atomic formulas.\\
+
+		If $\varphi_0, ..., \varphi_{m-1}$ satisfy (\ref{3}) and $\varphi:=\sum_{j<m}r_j \varphi_j +r$ for $r_j, r$ for $j<m$ scalars. Then :
+		\begin{align*}
+			\varphi^M(a)&=\sum_{j<m}r_j \varphi_j^M(a) +r\\
+			& =\sum_{j<m,i<n}r_j \lambda_i\varphi_j^{M_i}(a_i) +\sum_{i<n}\lambda_i r\\
+			&= \sum_{i<n}\lambda_i(\sum_{j<m}r_j\varphi_j^{M_i}(a_i) +r)\\
+			&= \sum_{i<n}\lambda_i\varphi^{M_i}(a_i)
+		\end{align*}
+
+		thus $\varphi$ satisfies (\ref{3}).\\
+
+		Finally if $\varphi(x)=\inf_y \psi(x,y)$ and $\psi$ satisfies (\ref{3}), then
+		\begin{align*}
+			\varphi^M(a)&=\inf\{\psi^M(a,b): b\in\bigoplus\lambda_iM_i\}\\
+			&=\inf\{\sum_{i<n}\lambda_i\psi^{M_i}(a_i, b_i) : b\in \prod M_i\} && \text{by (3)$_\psi$}\\
+			&=\sum_{i<n}\lambda_i \inf_{b_i\in M_i^y}\psi^{M_i}(a_i, b_i)\\
+			&=\sum_{i<n} \lambda_i\varphi^{M_i}(a_i)
+		\end{align*}
+
+		Then $\varphi$ satisfies (\ref{3})
+
+		Since $\sup \varphi= - \inf (-\varphi)$, we are done.
+	\end{proof}
+
+	\subsection{Metric ultraproducts}
+
+	\begin{definition}{}
+		Let $U$ be an ultrafilter over a set $I$. Let $X$ be a Hausdorff topological space. Given a "sequence" $(x_i: i\in I)\subseteq X$ and a point $x\in X$, we say that $\lim_{i\rightarrow U}x_i=x$ if for every open neighborhood $V$ of $x$, the set $\{i\in I: x_i\in V\}\in U$.
+	\end{definition}
+
+	\begin{remark}{}
+		As $X$ is Hausdorff, this "limit", if it exists, is unique.
+	\end{remark}
+
+	\begin{lemma}
+		Let $X$ be a compact Hausdorff space. Then "$\lim_{i\rightarrow U}x_i$ always exists, ie for every family $(x_i: i\in I)$ there is some $x\in X$ such that $\lim_{i\rightarrow U}x_i=x$.
+	\end{lemma}
+
+	\begin{proof}
+		Let $\mathcal{F}:=\{V\subseteq X \text{  open}: \{i\in I: x_i\in V\}\in U\}$
+
+		$\mathcal{F}\neq\emptyset$ (as $X\in \mathcal{F}$) and if $V\in \mathcal{F}$ then $V\neq\emptyset$.
+
+		If $V, V'\in \mathcal{F}$ then $V\cap V'\in \mathcal{F}$, indeed:
+
+		\[\{i\in I: x_i\in V\cap V'\}= \{i\in I: x_i\in V\}\cap\{i\in I: x_i\in V'\}\in U\]
+
+		as $U$ is a filter. Hence by compactness $\bigcap_{V\in\mathcal F}\overline{V}\neq\emptyset$ (family of closed subsets with the finite intersection property).
+
+		Let $x\in\bigcap_{V\in\mathcal F}\overline{V}\neq\emptyset$.We claim that $\lim_{i\rightarrow U}x_i=x$.
+
+		Otherwise there is $W$ open such that $x\in W$ and $\{i\in I: x_i\in X\setminus W\}\notin U$.
+
+		Take $W_0$ open such that $x\in W_0\subseteq \overline{W_0}\subseteq W$ (possible because $X$ is compact Hausdorff) and let
+
+		$V:= X\setminus \overline{W_0}$. Then $X\setminus W\subseteq V$ and as $U$ is an ultrafilter:
+
+		$\{i: x_i\in V\}\in U$ (because $U\in \{i: x_i\in X\setminus W\}\subseteq \{i: x_i\in V\}$).
+
+		That is $V\in\mathcal{F}$.
+
+		Hence $x\in \overline{V}\cap W_0=\emptyset$ (otherwise there would be some $w\in V\cap W_0=\emptyset$). So we have a contradiction.
+	\end{proof}
+
+
+	\subsection{Definable predicates and functions}
+	% Arthur Molina-Mounier
+
+	\begin{definition}{Definable predicates}
+		Let $M$ be an $\mathcal{L}$-structure. A definable predicate on $M$ in the variables $x$ is a function $\psi: M^x \to \Real$ that is a uniform limit of formulas in $M$: there is a sequence $\phi_n\in\mathcal{L}_x^\text{\text{\text{cont}}}$, $n \in \Natural$ such that
+		\[ \norm{\psi - \phi_n} = \sup_{a\in M^x} \abs{\psi(a) - \phi_n} \xrightarrow[n \to +\infty]{} 0 \]
+
+		If furthermore for each $n\in\Natural$, $\phi_n \in \mathcal{L}_x^\text{\text{\text{aff}}}$, then $\psi$ is called an affine definable predicate.
+	\end{definition}
+
+	\begin{remark}{}
+		The tuple $x$ may be infinite, however the definable predicate $\psi$ will only depend on a countable subtuple $x' \subseteq x$ as each formula depends on finitely many variables, and thus may be seen as a function from $M^{x'}$ to $\Real$.
+	\end{remark}
+
+	\begin{definition}{Definable predicates over a family}
+		More generally, if $\mathcal{M}$ is a family of $\mathcal{L}$-structures and for each $M \in \mathcal{M}$ we have a function $\psi^M: M^x \to \Real$, we say that $\psi = \left(\psi^M, M\in\mathcal{M}\right)$ is a definable predicate in $\mathcal{M}$ if the $\psi^M$ are uniformly definable, \ie if there is a sequence $\phi_n \in \mathcal{L}^\text{\text{\text{cont}}}_x$ such that \[\norm{\psi - \phi_n} \xrightarrow[n \to +\infty]{} 0\] at a rate that does not depend on $M$.
+
+		In the particular case that $\mathcal{M}$ is the class of models of a theory $T$, we say that $\psi$ is a definable predicate of $T$.
+	\end{definition}
+
+	\begin{remark}{}
+		If $\norm{\psi^M - \phi_n^M} \tends{n} 0$ uniformly in $M$, then $\left(\phi_n^M\right)_{n\in\Natural}$ is uniformly Cauchy, \ie
+		\[\forall \varepsilon > 0\comma\exists N_\varepsilon \in \Natural\comma \forall n,m \ge N_\varepsilon\comma M \models \sup_x \left(\phi_n(x) - \phi_m(x)\right) \le \varepsilon\]
+
+		In particular, if $T = \mathrm{Th}^\text{\text{\text{cont}}}(\mathcal{M}) = \bigcap_{M \in \mathcal{M}} \mathrm{Th}^\text{\text{\text{cont}}}(M)$, then
+		\[ T \models \sup_x \left(\phi_n(x) - \phi_m(x)\right) \le \varepsilon\]
+		so the sequence $\left(\phi_n^M\right)_{n\in\Natural}$ is Cauchy in every model of $T$. If $\psi$ is a definable predicate in a single structure $M$, then there is an induced $\psi^N$ in every $N \equiv M$.
+	\end{remark}
+
+	\begin{remark}{}
+		Uniform limits of definable predicates are definable predicates.
+		Definable predicates also behave as formulas in most respects:
+		\begin{itemize}
+			\item They are bounded and uniformly continuous (and in the case of a definable predicate on a class, uniformly so across its members).
+			\item If $\psi_0,\ldots,\psi_{n-1}$ are definable predicates and $u: \Real^n \to \Real$ is continuous, then $u(\psi_0,\ldots,\psi_{n-1})$.
+			\item If $\psi(x,y)$ is a definable predicate with $y$ a single variable, then $\inf_y \psi(x,y)$ is also a definable predicate:
+
+			If $\phi_n$ are such that $\norm{\psi - \phi_n} \tends{n} 0$ then
+			\[\norm{\inf_y \psi - \inf_y \phi_n} \le \norm{\psi - \phi_n} \tends{n} 0\]
+			so $\inf_y \phi_n \in \mathcal{L}_x$ converges to $\inf_y \psi$ at the same rate of convergence as the initial sequence.
+
+			In fact, the same holds for arbitrary (possibly infinite) $y$. Indeed, we can assume $y$ is countable, say $y = \left(y_i\right)_{i\in\Natural}$, then consider
+			\[\psi_n = \text{"}\ \inf_{y_0,\ldots, y_{n-1}} \psi(x,y)\ \text{"}\]
+
+			Intuitively, this will entail \[\norm{\psi_n - \inf_y \psi} \tends{n} 0\] however the difference is ill-defined due to $\psi_n$ still having free variables beyond those of $x$, hence the quotation marks. To work around this, one can either add an implicit $\sup$-quantification over these free variables in the expression, or alternatively use definability to replace $\psi$ in the expression of $\psi_n$ with $\phi_{k_n}$ a formula, close to $\psi$ with respect to the norm, that only depends on finitely many variables.
+			\item Every so-called ``generalized condition'' $\phi \le \psi$ with $\phi, \psi$ definable predicates is equivalent to a (countable) set of usual conditions (on formulas). For example, if $\phi_n$ are such that $\norm{\phi_n - \psi} \le \frac1{n}$, then
+			\[\psi^M \le 0 \iff \forall n \in \Natural\comma\phi_n^M \le \frac1{n}\]
+		\end{itemize}
+	\end{remark}
+
+	\begin{remark}{Forced limit connective}
+		Let $C \subseteq [0,1]^\Natural$ be the closed set \[C = \setsuchthatright{(r_n)_{n\in\Natural}}{\abs{r_n-r_{n+1}} \le 2^{-n}}\]
+
+		For $(r_n)_n \in C$, we define \[\mathcal{F}((r_n)_n) = \lim_{n\to +\infty} r_n\] which is continuous over $C$. Then $\mathcal{F}$ may be extended to some continuous function $\mathcal{F}: [0,1]^\Natural \to \Real$, for example using the Tietze extension theorem, or by explicitly constructing such an extension.
+
+		If $\psi$ is a definable predicate and $\phi_n$ are such that $\norm{\phi_n - \psi} \le 2^{-(n+1)}$, then $\psi = \mathcal{F}((\phi_n)_n)$.
+
+		This (non-affine) connective serves primarily a syntactic purpose. If the $\phi_n$ converge in some model $M$, we already know they also do in all elementarily equivalent structures, however that may no longer hold in an unrelated/arbitrary structure. However, even in such a case, $\mathcal{F}$ will still be defined, allowing one to ``assign'' a limit to this sequence.
+
+		Similarly, if each $\phi_n = \phi_n(x,a_n)$ depends on parameters, then $\psi$ formally depends on the reunion $\overline{a}$ of all $a_n$, however there is \textit{a priori} no definable predicate $\tilde\psi(x,y)$ such that $\psi(x) = \tilde\psi(x,\overline{a})$. Using $\mathcal{F}$, on the other hand, gives precisely such a definable predicate.
+	\end{remark}
+
+	\begin{definition}{Definable functions and definable functions over a family}
+		A function $f: M^x \to M^S$ is definable if
+		\[\begin{cases}M^x \times M^S &\to \Real \\ (x,y) &\mapsto d(f(x),y)\end{cases}\] is a definable predicate.
+
+		Akin to before, a family $(f^M)_{M \in\mathcal{M}}$ of function (with $x$, $S$ fixed) is uniformly definable in $\mathcal{M}$ if the predicates $d(f(x),y)$ are uniformly definable in $\mathcal{M}$.
+	\end{definition}
+
+	\begin{remark}{}
+		A definable function is uniformly continuous, and even respects the same modulus of continuity as $d(f(x),y)$. Let $\psi(x,y) = d(f(x),y)$. Then
+		\begin{align*}
+			d(f(x),f(x')) &= d(f(x), f(x')) - d(f(x'), f(x')) \\
+			&= \psi(x, f(x')) - \psi(x', f(x')) \\
+			&\le \omega_\psi(d(x,x') + d(f(x'),f(x'))) \\
+			&= \omega_\psi(d(x,x'))
+		\end{align*}
+	\end{remark}
+
+	\begin{lemma}{Composition of definable predicates and functions}
+		If $\psi : M^y \to \Real$ is a definable predicate, $y = (y_0, \ldots, y_{n-1}$, and for each $i < n$, $f_i : M^x \to M^{y_i}$ is a definable function, then \[\psi' = \psi(f_0, \ldots, f_{n-1})\] is a definable predicate.
+	\end{lemma}
+
+	\begin{proof}
+		Let's show \[\psi'(x) = \inf_y \left( \psi(y) + \omega_\psi\left(\sum_{i<n} d(f_i(x),y_i)\right)\right)\]
+
+		\boxed{\ge}: Clear by taking $y = \bar{f}(x)$.
+
+		\boxed{\le}: For all $y$,
+		\begin{align*}
+			\psi(\bar{f}(x)) &\le \psi(\bar{f}(x)) - \psi(y) + \psi(y) \\
+			&\le \omega_\psi(d(\bar{f}(x), y)) + \psi(y)
+		\end{align*}
+
+		To make the proof function in affine logic, we let $\psi_k(x) = \inf_y (\psi(y) + kd(\bar{f}(x),y))$. Then \[\norm{\psi(\bar{f}(x)) - \psi_k(x)} \tends{k} 0\]
+		Indeed, by concavity and continuity at 0 of $\omega_\psi$, for all $\varepsilon > 0$ there is $k > 0$ such that $\omega_\psi(a) \le ka + \varepsilon$.
+	\end{proof}
+
+	\begin{consequence}{}
+		Being a definable function is stable under composition.
+	\end{consequence}
+
+	So far, we have only been interested in definable functions giving rise to definable predicates through their definition. However, given $\phi$ a definable predicate and a model $M$, it is only possible to recover a definable $f^M$ if we assume additional axioms.
+
+	\begin{lemma}{Definable predicates stemming from definable functions}
+		Let $M$ be an $\mathcal{L}$-structure.
+
+		If $f: M^x \to M^s$ is definable, then the definable predicate $\psi(x,y) = d(f(x),y)$ satisfies:
+		\begin{align}
+			\sup_x \inf_y \psi(x,y) &\le 0 \tag{A1} \label{eq:a1} \\
+			\sup_{x,y,y'} \left(d(y,y') - \psi(x,y) - \psi(x,y')\right) &\le 0 &\text{(triangular inequality)} \tag{A2} \label{eq:a2}\\
+			\sup_{x,y,y'} \left(\psi(x,y) - \psi(x,y') - d(y,y')\right) &\le 0 \tag{A3} \label{eq:a3}
+		\end{align}
+
+		Conversely, if $\psi(x,y)$ is any definable predicate satisfying \eqref{eq:a1}, \eqref{eq:a2}, \eqref{eq:a3}, then there exists a (unique) definable function $f: M^x \to M^S$ such that $\psi(a,b) = d(f(a),b)$.
+	\end{lemma}
+
+	\begin{proof}
+		The first assertion is easily verified.
+
+		Now suppose $\psi$ satisfies \eqref{eq:a1}-\eqref{eq:a3}, and let $a \in M^x$. Notice that \eqref{eq:a2} implies that $\psi$ is positive everywhere, and that there can be at most one $b \in M^S$ such that $\psi(a,b) = 0$.
+		By \eqref{eq:a1}, for each $n \in \Natural$ there is $b_n$ such that $\psi(a,b_n) \le 2^{-n}$.
+		By \eqref{eq:a2}, $d(b_n,b_{n+1}) \le 2^{-n+1}$, so $(b_n)_{n\in\Natural}$ is a Cauchy sequence. Let $b$ be its limit. By choice of the $b_n$ and continuity of $\psi$, $\psi(a,b) \le 0$.
+		But by \eqref{eq:a2}, $\psi \ge 0$, so $\psi(a,b) = 0$ and we define $f(a) = b$, which is well-defined by uniqueness of $b$.
+
+		Now
+		\begin{align*}
+			\text{by \eqref{eq:a2},}\qquad &d(f(a), b') \le \psi(a,b) + \psi(a,b') = \psi(a,b') \\
+			\text{by \eqref{eq:a3},}\qquad &\psi(a, b') \le \psi(a,b) + d(b,b') = d(b,b') = d(f(a),b') \\
+		\end{align*}
+		therefore $\psi(a,b') = d(f(a),b')$.
+	\end{proof}
+
+	\begin{consequence}{}
+		If $f^M$ is a definable function in $M$, there is an induced definable function $f^N$ in any $N \equiv M$. Furthermore, if $N \succeq M$, then $f^N_{|M^x} = f^M$.
+	\end{consequence}
+
+	\begin{remark}{Special case of constants}
+		If the function has no arguments (\ie is a constant), $\psi(y)$ defines the distance to an element $c \in M^s$ if and only if
+		\begin{align*}
+			\inf_y \psi(y) &\le 0 \\
+			\sup_{y,y'} \left(d(y,y') - \psi(y) - \psi(y')\right) &\le 0\\
+			\sup_{y,y'} \left(\psi(y) - \psi(y') - d(y,y')\right) &\le 0
+		\end{align*}
+
+		An element $c \in M^S$ is then definable (over $\varnothing$) if the function $d(x,c): M^S \to \Real$ is a definable predicate.
+
+		Rewording the previous equations, a predicate $\psi$ defines a distance function to an element iff
+		\begin{align*}
+			\psi(y) - \psi(y') \le d(y,y') &\le \psi(y) + \psi(y') \\
+			\inf_y \psi(y) &\le 0
+		\end{align*}
+
+		A function on a metric space is called a \textit{Kat\u{e}tov function} if it satisfies this condition.
+	\end{remark}
+
+	\begin{remark}{}
+		If $c \in M^y$ is a definable element and $\phi(x,y)$ a definable predicate, then $\phi(x,c)$ is a definable predicate.
+	\end{remark}
+
+	\begin{definition}{Functions and predicates definable with parameters}
+		Given $M$ and $A \subseteq M$, we may interpret $M$ as an $\mathcal{L}(A)$-structure. If a function $M^x \to \Real$ or $M^x \to M^S$ is definable in $M$ as an $\mathcal{L}(A)$-structure, we say that it is an $A$-definable predicate/function in $M$, or that it is definable over $A$.
+
+		If an element $c$ is definable over $A$, we write $c \in \dcl^M(A)$, where $\dcl^M(A)$ is called the definable closure of $A$ (in $M$).
+	\end{definition}
+
+	\begin{exercise}{}
+		Show that $\dcl$ is a closure operator.
+	\end{exercise}
+
+	\begin{remark}{Countable character of $\dcl$}
+		If $c \in \dcl(A)$, there exists $A_0 \subseteq A$ countable such that $c \in \dcl(A_0)$.
+	\end{remark}
+
+	In summary, definable predicates and functions can be treated as formulas and terms for (almost) all intents and purposes. In fact, one may ``add'' them to the language, in the following sense.
+
+	\begin{definition}{Definitional expansions}
+		Given a language expansion $\mathcal{L} \subseteq \mathcal{L}'$ that does not add any new sorts, an $\mathcal{L}$-structure $M$ and an $\mathcal{L}'$-structure $M'$, we say that $M'$ is a definitional expansion of $M$ if the reduct $M'_{|\mathcal{L}}$ is equal to $M$, and for every symbol $s \in \mathcal{L}' \setminus \mathcal{L}$, the interpretation $s^{M'}$ is a definable predicate or function in $M$.
+
+		More generally, if $T$ is an $\mathcal{L}$-theory and $T'$ an $\mathcal{L}'$-theory, we say $T'$ is a definitional expansion of $T$ if $T'$ is equivalent to the theory obtained from $T$ together with axioms expression that each $s \in \mathcal{L}' \setminus \mathcal{L}$ is definable in $\mathcal{L}$.
+
+		Two structures or theories in languages $\mathcal{L}_0$, $\mathcal{L}_1$ with the same sorts are said to be interdefinable if they have a common definitional expansion.
+	\end{definition}
+
+	In classical logic, formulas are used for many different purposes which end up distinct in the formalism of continuous logic. In some regards, they behave like the real-valued predicates, while in others (such as the definition of theories), they are best interpreted as conditions.
+
+	One other use case is the definition of definable sets: the set of elements that satisfy a given formula. While this definition is also valid in continuous logic, it does not preserve one of the most fundamental property of definable sets: the ability to use quantifiers over them. This justifies the following definition.
+
+	\begin{definition}{Definable sets}
+		Let $M$ be an $\mathcal{L}$-structure, $x$ a typle of variables. A non-empty, closed subset $D \subseteq M^x$ is definable if we may quantify over it, \ie for every definable predicate $\phi(x,y)$, the function $\inf_{x\in D} \phi(x,y) : M^y \to \Real$ is a definable predicate.
+
+		More generally, if $\mathcal{M}$ is a family of $\mathcal{L}$-structures, we say that a family $D = (D^M, M \in \mathcal{M})$ of non-empty, closed subsets $D^M \subseteq M^x$ is definable if for every definable predicate $\phi(x,y)$, the expression $\inf_{x\in D} \phi(x,y)$, where $D$ is interpreted as $D^M$ in each $M \in \mathcal{M}$, is uniformly definable in $\mathcal{M}$.
+
+		Affinely definable sets are defined analogously.
+	\end{definition}
+
+	\begin{remark}{}
+		If $\phi_n(x,y)$ are formulas such that $\phi_n \tends{n} \phi$ uniformly in $M$ (or $\mathcal{M}$), then \[\inf_{x\in D} \phi_n(x,y) \tends{n} \inf_{x\in D} \phi(x,y)\] at the same rate. Hence the definition only needs to be checked for every formula.
+
+		A formula only depends on a finite subtuple $x' \subseteq x$, hence
+		\[\inf_{x\in D} \phi(x,y) = \inf_{x' \in \pi_{x'}(D)} \tilde\phi(x',y)\]
+		It follows that $D$ is definable if and only if all of its projections onto finitely many coordinates are definable.
+	\end{remark}
+
+	From now on, we shall focus on definable sets of $M^x$ for $x$ at most countable.
+
+	Furthermore, recall that if $x = (x_i)_{i\in\Natural}$, we use the metric
+	\[d(x,x') = \sum_{i \in \Natural} \frac{1}{2^i\diam(M^{x_i})}d(x_i, x'_i)\]
+
+	\begin{proposition}{Characterizations of definability}
+		Let $M$ be an $\mathcal{L}$-structure, $D \subseteq M^x$ a non-empty closed set. The following are equivalent:
+		\begin{enumerate}
+			\item The set $D$ is definable.
+			\item The function $d(x,D)$ is a definable predicate.
+			\item For every $\varepsilon > 0$, there is a formula $\psi(x)$ such that:
+			\begin{itemize}
+				\item $\psi \ge 0$ on $M^x$
+				\item $\psi(x) < \varepsilon$ if $x\in D$
+				\item For every $x$, if $\psi(x) < 1$, then $d(x,D) < \varepsilon$
+			\end{itemize}
+		\end{enumerate}
+	\end{proposition}
+
+	\begin{proof}
+		\boxed{1 \Rightarrow 2} $d(x, D) = \inf_{y\in D} d(x,y)$
+
+		\boxed{2 \Rightarrow 3} Take $\psi_0(x)$ such that $\norm{d(x,D) - \psi_0(x)} < \frac{\varepsilon^2}{2}$, then set $\psi(x) = \frac{1}{\varepsilon}\psi_0 + \frac{\varepsilon}{2}$. We then have
+		\begin{align*}
+			\psi_0(x) &\ge d(x,D) - \frac{\varepsilon^2}2 \ge - \frac{\varepsilon^2}2 \\
+			\psi & - \frac{\varepsilon}2 + \frac{\varepsilon}2 = 0
+		\end{align*}
+
+		For $x \in D$, $\psi_0(x) < \frac{\varepsilon^2}2$, so $\psi(x) < \frac{\varepsilon}2 + \frac{\varepsilon}2 = \varepsilon$.
+
+		If $\psi(x) < 1$, then $\frac1{\varepsilon}\psi_0 < 1 - \frac{\varepsilon}2$ \ie $\psi_0 < \varepsilon - \frac{\varepsilon^2}2$, therefore \[d(x,D) < \psi_0 + \frac{\varepsilon^2}2 < \varepsilon\]
+
+		\boxed{2 \Rightarrow 1} We claim that \[\inf_{x\in D} \phi(x,y) = \inf_x \left(\phi(x,y) + \omega_\phi(d(x,D))\right)\] or, in affine logic, \[\norm{\inf_{x\in D} \phi(x,y) - \inf_x \left(\phi(x,y) + hd(x,D))\right)} \tends{h} 0\]
+
+		Let $\rho_h(y) = \inf_x \left(\phi(x,y) + hd(x,D)\right)$. Then for all $x\in D$, $\rho_h(y) \le \phi(x,y)$ so $\rho_h(y) \le \inf_{x\in D} \phi(x,y)$.
+
+		For the other inequality, let $\varepsilon > 0$. Take $h$ such that $\omega_\phi(t) \le ht + \varepsilon$. Take $x\in M$ and $x' \in D$ such that
+		\[\rho_h(y) \ge \phi(x,y) + hd(x,x') - \varepsilon\]
+		Then
+		\begin{align*}
+			\rho_h(y) &\ge \phi(x,y) - \phi(x',y) + \phi(x',y) + hd(x,x') - \varepsilon \\
+			&\ge -\omega_\phi(d(x,x')) + hd(x,x') + \inf_{x\in D} \phi(x,y) - \varepsilon \\
+			&\ge \inf_{x\in D} \phi(x,y) - 2\varepsilon
+		\end{align*}
+
+		\boxed{3 \Rightarrow 1} Let $R = \diam(M^x) + 1$, $\varepsilon > 0$, and take $\psi(x)$ such that $\psi \ge 0$ on $M^x$, $\psi \le \frac{\varepsilon}{R}$ on $D$, and $\psi(x) < 1 \implies d(x,D) < \varepsilon$.
+
+		Let $\chi(y) = \inf_x \left(d(x,y) + R\psi(x)\right)$. For all $x\in D$, $\chi(y) \le d(x,y) + \varepsilon$ so $\chi(y) \le d(y,D) + \varepsilon$.
+
+		On the other hand, given any $x$, there are two cases:
+		\begin{itemize}
+			\item If $\psi(x) \ge 1$, then for all $x' \in D$,
+			\[d(y,D) \le d(y,x') \le d(y,x) + d(x',x) \le d(y,x) + R\psi(x)\]
+			\item If $\psi(x) < 1$, then $d(x,D) < \varepsilon$ and consequently
+			\[d(y,D) \le d(y,x) + d(x,D) \le d(y,x) + \varepsilon + R\psi(x)\] (using $\psi(x) \ge 0$)
+		\end{itemize}
+		In either case, $d(y,D) \le \chi(y) + \varepsilon$.
+	\end{proof}
+
+	\begin{remark}{Explicit form of quantifiers}
+		The proof shows that
+		\[\inf_{x\in D} \phi(x,y) = \inf_x \left(\phi(x,y) + \omega_\phi(d(x,D))\right)\]
+		Similarly,
+		\[\sup_{x\in D} \phi(x,y) = \sup_x \left(\phi(x,y) - \omega_\phi(d(x,D))\right)\]
+	\end{remark}
+
+	\begin{remark}{Properties of a distance to a definable set}
+		Let $D = (D^M)_{M \models T}$ be a uniformly definable set in an $\mathcal{L}$-theory $T$. Let $\psi(x) = d(x,D)$ be the corresponding definable predicate. Then $T$ entails the following conditions:
+		\begin{align}
+			\inf_x \psi(x) \ge 0 \tag{C1} \label{c1} \\
+			\inf_{x,y} \left(d(x,y) - \psi(x) + \psi(y)\right) \ge 0 \tag{C2} \label{c2} \\
+			\inf_x \sup_y \left(\psi(x) - 2\psi(y) - d(x,y)\right) \ge 0 \tag{C3} \label{c3}
+		\end{align}
+
+		The first condition expresses positivity, the second the triangle inequality, while condition \eqref{c3} is equivalent to $\forall \varepsilon > 0\comma \forall x\comma \exists y\comma d(x,D) \ge 2d(y,D) + d(x,y) - \varepsilon$, which is proven by taking $y \in D$ such that $d(x,y)$ approximates $d(x,D)$.
+	\end{remark}
+
+	\begin{proposition}{Characterization of predicates encoding distance to a definable set}
+		Let $\psi$ be a definable predicate on a theory $T$ satisfying \eqref{c1}, \eqref{c2}, \eqref{c3}. Then the zero sets $D^M = \setsuchthatright{b\in M^x}{\psi(b) = 0}$ are uniformly definable sets in $T$, and moreover $\psi^M(x) = d(x,D^M)$ for each $M \models T$.
+	\end{proposition}
+
+	\begin{proof}
+		Let $M \models T$ and $D = \setsuchthatright{b\in M^x}{\psi(b) = 0}$, which is closed.
+
+		By \eqref{c2}, given $a\in M^x$, $b\in D$, $\psi(a) \le d(a,b)$, so $\psi(a) \le d(a,D)$.
+
+		By \eqref{c3}, for every $a\in M^x$ and $\varepsilon > 0$, there is $a' \in M^x$ such that $\psi(a) - 2\psi'(a) - d(a,a') > -\varepsilon$.
+
+		Then
+		\begin{align*}
+			\psi(a') &< \psi(a) - \psi(a') - d(a,a') + \varepsilon \\
+			&\le \varepsilon &\text{by \eqref{c2}} \\
+			d(a,a') &< \psi(a) - 2\psi(a') + \varepsilon \\
+			&\le \psi(a) + \varepsilon &\text{by \eqref{c1}}
+		\end{align*}
+
+		By iterating this, we can construct a sequence $(a_k)_{k\in\Natural}$ such that $a_0 = a$, $\psi(a_{k+1}) < \frac\varepsilon{2^k}$ and $d(a_k, a_{k+1}) < \psi(a_k) + \frac{\varepsilon}{2^k}$.
+
+		It is a Cauchy sequence, so we may take its limit $b$. Then by \eqref{c1} and construction, $\psi(b) = 0$, so $b\in D$ and in particular $D \ne \varnothing$. Also,
+		\[d(a,b) < \sum_{k=0}^{+\infty} \psi(a_k) + \frac{\varepsilon}{2^k} \le \psi(a) + 3\varepsilon\]
+
+		So $d(a,b) \le \psi(a) + 3\varepsilon$, and as $\varepsilon$ was arbitrary, $d(a,D) = \psi(a)$.
+	\end{proof}
+
+	\begin{remark}{}
+		If $M \equiv N$, then $D^M \subseteq M^x$ corresponds to an induced $D^N \subseteq N^x$. If $\psi^M(x) = d(x,D^M)$, then $\psi^N(x) = d(x,D^N)$, where $D^n = (\psi^N)^{-1}(\{0\})$. If moreover $M \preceq N$, then $D^M \subseteq D^N$.
+	\end{remark}
+
+	\begin{lemma}{Invariance of definable compact sets in complete theories}
+		Let $T$ be a complete continuous theory and $D$ a definable set of $T$. Then
+		\[\text{$D^M$ is compact for some $M \models T$} \iff \text{$D^M$ is compact for every $M \models T$}\]
+		Moreover, if $D^M$ is compact and $N \succeq^\text{\text{\text{cont}}} M$, then $D^N = D^M$.
+	\end{lemma}
+
+	\begin{proof}
+		By the joint embedding theorem, it is enough to prove the ``moreover'' part. Suppose $N \succeq^\text{\text{\text{cont}}} M$. Then for every $\varepsilon > 0$ there are $a_0, \ldots, a_{n-1} \in D^M$ such that
+		\[D^M \subseteq \bigcup_{i < n} \closedball (a_i, \varepsilon) \text{ i.e. } M \models \sup_{x\in D} \bigwedge_{i < n} d(x,a_i) \le \varepsilon\]
+
+		Hence, $N$ satisfies the same condition, so given any $b \in D^N$, there is $a \in D^M$ such that $d(a,b) \le \varepsilon$, meaning that $D^M$ is dense in $D^N$. By closedness, this shows $D^M = D^N$.
+	\end{proof}
+
+	\begin{lemma}{Definability of compact sets with parameters}
+		Let $M$ be an $\mathcal{L}$-structure. Then every compact subset $D \subseteq M^x$ is $D$-definable in continuous logic.
+	\end{lemma}
+
+	\begin{proof}
+		Given $\varepsilon > 0$, let $a_0, \ldots, a_{n-1} \in D$ be such that $D \subseteq \bigcup_{i<n} \closedball (a_i, \varepsilon)$. Then let $\psi(x) = \bigvee_{i<n} d(x,a_i)$. We have $d(x,D) \le \psi(x) \le d(x,D) + \varepsilon$, that is, $d(x,D)$ can be uniformly approximated by $\mathcal{L}(D)$-formulas.
+	\end{proof}
+
+	\begin{consequence}{}
+		A compact continuous $\mathcal{L}$-structure is absolutely categorical.
+	\end{consequence}
+
+	\begin{remark}{Failure in affine logic}
+		These previous results fails in affine logic: consider $M = \{0,1\}$ and $\frac12 M \oplus \frac12 M$. A compact set may even have a non-compact extension, as in the case $M \preceq^\text{\text{\text{aff}}} L^1(\Omega, M)$.
+	\end{remark}
+
+	\begin{definition}{Algebraic closure}
+		Let $M$ be an $\mathcal{L}$-structure, $x$ be a countable variable, $A \subseteq M$ a subset, and $b\in M$. We say that $b$ is algebraic over $A$, written $b \in \acl^M(a)$, if $b$ belongs to a compact $A$-definable subset $D \subseteq M^x$.
+	\end{definition}
+
+	\begin{remark}{Basic properties of the algebraic closure}
+		\begin{itemize}
+			\item If $b\in\acl^M(A)$ and $N\succeq^\text{\text{\text{cont}}} M$ then $b\in\acl^N(A)$, because $D^N = D^M$.
+			\item $b = (b_i)$ is algebraic over $A$ if and only if $b_i \in \acl^M(A)$ for each coordinate $b_i\in M^{x_i}$.
+
+			Indeed, if $b \in D$ with $D \subseteq M^x$ compact $A$-definable, then $b_i \in \pi_{x_i}(D) \subseteq M^{x_i}$ is compact and $A$-definable:
+			\[\inf_{y_i\in\pi_{x_i}(D)} \psi(y_i) = \inf_{y\in D} \tilde\psi(y)\] where $\tilde\psi(y) = \psi(y_i)$.
+
+			Conversely, if $b_i \in D_i \subseteq M^{x_i}$, all compact and $A$-definable, then $D = \prod_i M_i \subseteq M^x$ is compact and $A$-definable (by splitting the $\inf_{x\in D}$ over its coordinates, potentially using an approximation if $x$ is infinite).
+
+			\item (Countable character) If $b\in \acl(A)$, then there is some countable $A_0 \subseteq A$ such that $b\in\acl(A_0)$. To see this, notice the definition of the compact set $D$ containing $b$ is a uniform limit of $\mathcal{L}(A)$-formulas, each using only finitely many parameters from $A$.
+
+			\item If $\bar{A_0} = A$ then $\acl(A_0) = \acl(A)$ because every $A$-definable predicate is also $A_0$-definable by uniform continuity of formulas.
+
+			\item For all $A$, $\dcl(A) \subseteq \acl(A)$.
+		\end{itemize}
+	\end{remark}
+
+	\begin{proposition}{}
+		$\acl$ is a closure operator, \ie:
+		\begin{itemize}
+			\item $A \subseteq \acl(A)$
+			\item $A \subseteq B \implies \acl(A) \subseteq \acl(B)$
+			\item $\acl(A) = \acl(\acl(A))$
+		\end{itemize}
+	\end{proposition}
+
+	\begin{remark}{}
+		The following proof can be made more concise (and, perhaps, more understandable), but requires the machinery of saturated and homogeneous models that hasn't yet been developed in this text.
+	\end{remark}
+
+	\begin{proof}
+		For the first two properties, we have $A \subseteq \dcl(A) \subseteq \acl(A)$ and if $A \subseteq B$, then clearly every $A$-definable set is also $B$-definable, showing $\acl(A) \subseteq \acl(B)$. $\acl(A) \subseteq \acl(\acl(A))$ follows from the first point.
+
+		Now suppose $b\in\acl(\acl(A))$, and let $b \in D_c$ with $D_c$ compact and $c$-definable for $c \in \acl(A)$ a countable tuple. Using the forced limit construction, we can make explicit the dependance of $d(x,D_c)$ on its parameters in $\acl(A)$, i.e. there is $\psi(x,y)$ a definable predicate such that $d(x,D_c) = \psi(x,c)$.
+
+		Now $c\in\acl(A)$, so $c \in E$ with $E$ compact and $A$-definable. Let
+		\[E' = \setsuchthatright{c' \in M^y}{(M,c') \overset{\text{cont}}{\underset{\mathcal{L}(A)}{\equiv}} (M,c)}\]
+		or using the terminology of types, $\mathrm{tp}^\text{cont}(c/A) = \mathrm{tp}^\text{cont}(c'/A)$. $E'$ is closed: if $c_n \in E'$ converges to some $c'$, then for any $A$-formula $\phi$, $\phi^M(c_n)$ is by definition constant and equal to $\phi^M(c)$, hence by continuity $\phi^M(c') = \phi^M(c)$ which shows $c' \in E'$. Since $E' \subseteq E$, $E'$ is compact.
+
+		Now let
+		\[\Sigma(x) = \setsuchthatright{\phi \in \mathcal{L}_x(A)}{\phi \ge 0\text{ and }\phi(c) = 0}\]
+		This set fully encodes the type of $c$, as for any formula $\psi$,
+		\[\{\psi(c)\} = \setsuchthatright{r\in\Real}{\abs{\psi - r} \in \Sigma(x)}\]
+
+		\textbf{Claim:} $D_M^\text{cont} \cup (\Sigma(x)=0) \models d(x,E') = 0$
+		where we consider $x$ to be a new constant added to the language.
+
+		\textit{Proof of the claim:} If $(N,c')$ is a model of this theory, then $M \preceq N$. Since $c' \models (\Sigma(x)=0)$ which contains the formula $d(x,E) = 0$, $c' \in E^N$. But by compactness of $E$, $E^N = E$ which is included in $M^y$. As $E' = \setsuchthatright{c'' \in M^y}{c'' \models (\Sigma(x)=0)}$, we have $c' \in E'$, \ie $d(c',E')=0$.
+
+		By compactness and stability of $\Sigma(x)$ under maximums, for every $\varepsilon > 0$ there is an $\mathcal{L}(A)$-formula $\phi \in \Sigma(x)$ such that
+		\[D_A^\text{cont} \cup \{\phi < 1\} \models d(x,E') \le \varepsilon\]
+
+		In particular:
+		\begin{itemize}
+			\item For $a\in M^y$, $\phi(a) \ge 0$
+			\item For $a \in E'$, $\phi(a) = 0 \le \varepsilon$.
+			\item For $a \in M^y$, $\phi(a) < 1$ implies $d(a,E') \le \varepsilon$.
+		\end{itemize}
+		This is precisely one of the criteria for definability, so $E'$ is $A$-definable.
+
+		Recall that $\psi(x,y)$ is a formula (without parameters) such that $\psi(x,c) = d(x,D_c)$. For any $c' \in E'$, $\psi(x,c')$ also satisfies the axioms of a distance to a definable set, hence is equal to $d(x,D_{c'})$ for some definable compact set $D_{c'}$. Given this, we define
+		\[F = \setsuchthatright{(b',c') \in M^{xy}}{c' \in E' \text{ and } d(b',D_{c'}) = 0}\]
+
+		Now
+		\begin{align*}
+			d((x,y), F) &= \inf_{(x',y') \in F} d((x,y),(x',y')) \\
+			&= \inf_{y' \in E'} \inf_{y \in D_{y'}} d(x,x') + d(y,y') \\
+			&= \inf_{y' \in E'} \left(d(y,y') + \inf_{x' \in D_{y'}} d(x,x')\right) \\
+			&= \inf_{y'\in E'} \left(d(y,y') + d(x,D_{y'})\right) \\
+			&= \inf_{y'\in E'} \left(d(y,y') + \psi(x,y')\right)
+		\end{align*}
+		which is $A$-definable since $E'$ is.
+
+		Since $b \in \pi_x(F)$, the projection of $F$ on its first coordinate, and $F$ is $A$-definable, showing $F$ compact would prove that $b$ is $A$-definable as desired.
+
+		For the sake of contradiction, suppose the contrary. Then for any cardinal $\kappa$, we can find, in some elementary extension $N \succeq M$, distinct pairs $(b_i, c_i)_{i < \kappa} \in F^N$. If we choose $\kappa > \abs{M}^+ \ge \abs{E'}$, we may assume, by the pigeonhole principle, that $\forall i < \kappa, c_i = c_0$.
+
+		Since $c, c_0 \in E'$, by the joint embedding theorem, we may then find embeddings of $(M,c_0)$ and $(M,c)$ into $(N,\tilde{c})$, up to enlarging $N$. Then every $b_i$ is contained within $D_{\tilde{c}}^N$, which is equal to $D_c^N$ by elementarity. However, $D_c$ is compact, so $D_c^N = D_c^M = D_c$. Since the $b_i$ are all distinct, we have shown that $\kappa \le \abs{D_c} \le \abs{M^\omega} < \kappa$, a contradiction.
+	\end{proof}
+
+	\section{Types and type spaces}
+
+	\subsection{Stone duality}
+
+	\begin{notation}{}
+		\begin{itemize}
+			\item Given a (compact, Hausdorff, zero dimensional) space $X$, let $\text{Clopen}(X)$ denote the Boolean algebra of clopen subsets of $X$;
+			\item Given a Boolean algebra $A$, let $\text{Spec}(A)$ denote the Boolean homomorphisms from $A$ to the trivial Boolean algebra $2=\{0,1\}$.
+		\end{itemize}
+	\end{notation}
+
+	\begin{remark}{}{\label{remm1}}
+		\begin{itemize}
+			\item A Boolean homomorphism $p:A \to 2$ is the same as an ultrafilter on $A$:
+			\begin{center}
+				$\begin{array}{rcl}
+					\{\text{Boolean homomorphisms $A \to 2$}\} & \longleftrightarrow & \{\text{ultrafilters on $A$}\} \\
+					p & \mapsto & p^{-1}(\{1\}) \\
+					p: a \mapsto \left\{\begin{array}{cl}
+						1 & \text{if $ a \in \mathcal{U}$} \\
+						0 & \text{otherwise}
+					\end{array}\right. & \mapsfrom & \mathcal{U}
+				\end{array}$
+			\end{center}
+			and the same of a maximal ideal of $A$ (given by $p^{-1}(\{0\})$);
+			\item $\text{Spec}(A)$ is a closed subset in the product topology:
+			\begin{center}
+				$\text{Spec}(A)=\scalebox{3}{$\bigcap$}_{\substack{a,b \in A}} \left\{ p \in 2^A \, : \, \left\{
+				\begin{array}{@{}l@{}}
+					p(a \vee b)=p(a) \vee p(b) \\
+					p(a \wedge b)=p(a) \wedge p(b) \\
+					p(\neg a)=\neg p(a) \\
+					p(0_A)=0 \\
+					p(1_A)=1 \\
+				\end{array} \right. \right\}.$
+			\end{center}
+		\end{itemize}
+	\end{remark}
+
+	So $\text{Spec}(A)$ is a compact, Hausdorff, zero dimensional space, ie a Stone space.
+	\\
+	\\
+	Every Boolean homomorphism $\varphi:A \to B$ between Boolean algebras induces a continuous functor $\varphi^*: \text{Spec}(B) \to \text{Spec}(A)$, $p \mapsto \varphi \circ p $
+	and every continuous function $f:X \to Y$ between (compact, Hausdorff, zero dimensional) spaces $X$ and $Y$ induces a Boolean homomorphism $f^{-1}:\text{Clopen}(Y) \to \text{Clopen}(X)$. Moreover the assignments
+	\begin{center}
+		\[
+		\begin{array}{ccc}
+			A & \rightarrow & \text{Clopen}(A)  \\
+			f & \mapsto & f^{-1}
+		\end{array}
+		\quad \text{and} \quad
+		\begin{array}{ccc}
+			X & \rightarrow & \text{Spec}(X)  \\
+			\varphi & \mapsto & \varphi^*
+		\end{array}
+		\]
+	\end{center}
+	are controvariant functors (easy check).
+
+	\begin{theorem}{Stone duality}
+		These functors form a duality between the category of Boolean algebras and the category of compact, Hausdorff, zero dimensional topological spaces.
+	\end{theorem}
+
+	\begin{recall}{}
+		\leavevmode
+		\begin{itemize}
+			\item A net in a topological space $(X,\tau)$ is a family $(x_i \, : \, i \in I)$ indexed by a directed set $(I,\leq)$ (ie $\forall i,j \in I$ there exists $k \in I$ such that $i,j \leq k$);
+			\item A net $x_i$ converges to $x \in X$ if $\forall U \ni x$ open there exists $i \in I$ such that for every $j \geq i$ $x_j \in U$;
+			\item A set $F \subseteq X$ is closed if and only if whenever $x_i \in F$ is a net converging to $x \in X$, then $x \in F$;
+			\item A function $f:X \to Y$ is continuous if and only if for every $x \in X$ and for every net $x_i \to x$ then $f(x_i) \to f(x)$.
+		\end{itemize}
+	\end{recall}
+
+	\begin{proof}
+		We show that we have (natural) isomorphisms $A \xrightarrow{\sim} \text{Clopen}(\text{Spec}(A))$ and $X \xrightarrow{\sim} \text{Spec}(\text{Clopen}(X))$. First consider
+		\begin{center}
+			$\begin{array}{rcc}
+				\text{hat}:A & \rightarrow & \text{Clopen}(\text{Spec}(A))    \\
+				a & \mapsto & \hat{a}=\{p \, : \, p(a)=1\}
+			\end{array}$
+		\end{center}
+
+		\begin{itemize}
+			\item It is an homomorphism: for instance
+			$$\widehat{a \vee b}=\{p \, : \, p(a \vee b)=1\}=\{p \, : \, p(a) \vee p(b)=1\}=\hat{a} \cup \hat{b}$$
+			and the other checks are similar;
+			\item It is injective: it is enough to check that $\text{ker}(\text{hat})=\{0\}$: if $a \neq 0$ then by Zorn's lemma there is an ultrafilter in $A$ containing $a$ and so by the remark \ref{remm1} $\hat{a} \neq 0$;
+			\item It is surjective: its image is a Boolean algebra and it saperates points of $\text{Spec}(A)$: if $p \neq q$ then there exists $a \in A$ such that $p(a) \neq q(a)$ and so by Stone-Weierstrass theorem (Boolean algebra version) we have that $\text{hat}(A)=\text{Clopen}(\text{Spec}(A))$.
+		\end{itemize}
+		Now consider
+		\begin{center}
+			$\begin{array}{rcc}
+				\pi: X & \rightarrow & \text{Spec}(\text{Clopen}(X)) \\
+				x & \mapsto & p_x: a \mapsto
+				\left\{\begin{array}{cc}
+					1 & x \in a \\
+					0 & x \notin a
+				\end{array} \right.
+			\end{array}$.
+		\end{center}
+
+		\begin{itemize}
+			\item It is continuous: if $x_i$ is net converging to $x$ then $p_{x_i}(a) \to p_x(a)$ because $a$ is clopen (it is important that it is also closed since if $x \notin a$ then $x \in a^c$ which is open);
+			\item It is injective: if $x \neq y$ since $X$ is zero dimensional there exists a clopen $a$ separating them;
+			\item It is surjective: its image is dense because if $a_0, \dots, a_{n-1} \in A=\text{Clopen}(X)$ and $p \in \text{Spec}(A)$, let $\epsilon_i=p(a_i)$. Then
+			$$p\left(\underbrace{\bigcap_{\epsilon_i=1} a_i \cap \bigcap_{\epsilon_i=0} \neg a_i}_{a} \right)=1$$
+			since $p$ is an homomorphism, so $a \neq \emptyset$. Now if $x \in a$ we have $p_x(a)=1$, therefore $p_x(a_i)=\epsilon_i$ for every $i < n$ and $p_x$ is in the neighborhood of $p$ determined by $a_0, \dots, a_{n-1}$. This shows that the image of $\pi$ is dense. Since $X$ is compact and $\pi$ is continuous, it is also closed and so $\pi$ is surjective.
+		\end{itemize}
+	\end{proof}
+
+	\subsection{The Lindenbaum algebra in classical logic}
+
+	We start with a recall of the Lindenbaum algebra in classical logic to have a better comprehension of the type spaces in continuous logic.
+
+	Let $\mathcal{L}$ be a signature in classical logic, $x$ a tuple of variables. Let $\Lclass$ be the set of $\mathcal{L}$-formulas in the free variables $x$. We may identify $\varphi, \psi \in \Lclass$ if $M \models \forall x \, (\varphi(x) \leftrightarrow \psi(x))$ for any $\mathcal{L}$-structure $M$. In symbols $\varphi \equiv \psi$.
+
+	Then, the quotient $\sfrac{\Lclass}{\equiv}$ is naturally a Boolean algebra defining $[\varphi]_\equiv \wedge [\psi]_\equiv=[\varphi \wedge \psi]_\equiv$ and similarly for $\vee$ and $\neg$. This is called the Lindembaum algebra of $\Lang$ in $x$.
+
+	\begin{definition}{Classical types}
+		We define the type space of $\Lang$ in the variables $x$ as $S_x(\Lang)=\text{Spec}(\sfrac{\Lclass}{\equiv})$.
+	\end{definition}
+
+	More generally, if $T$ is an $\Lang$-theory we may identify $\varphi,\psi \in \Lclass$ if $M \models \forall x \, (\varphi(x) \leftrightarrow \psi(x))$ for every model $M$ of $T$. In symbols $\varphi \equiv_T \psi$. Then $\sfrac{\Lclass}{\equiv_T}$ is again a Boolean algebra, namely the Lindenbaum algebra of $T$ in $x$.
+
+	We define $S_x(T)=\text{Spec}(\sfrac{\Lclass}{\equiv_T})$ the type space of $T$ in $x$. Note that we have a surjective Boolean homomorphism:
+	\[
+	\begin{array}{ccc}
+		\sfrac{\Lclass}{\equiv} & \rightarrow & \sfrac{\Lclass}{\equiv_T} \\
+		\lbrack \varphi \rbrack_\equiv & \mapsto & [\varphi]_{\equiv_T}
+	\end{array}.
+	\]
+	By duality, it induces an embedding, which is an "inclusion" $\SclassT \subseteq \SclassL$, where $\SclassT=\{p \in \SclassL \, : \, p([\varphi]_\equiv)=1 \text{ for every $\varphi \in T$}\}$.
+
+	Moreover, we have a correspondence between
+	\begin{center}
+		$\begin{array}{rcl}
+			S_x (\mathcal{L}) & \longleftrightarrow & \{\text{Maximal consistent sets of $\Lclass$ formulas}\}  \\
+			p & \xmapsto{\alpha} & A_p=\{\varphi \in \Lclass \, : \, p([\varphi]_\equiv)=1\} \\
+			tp(a) & \xmapsfrom{\text{\reflectbox{$\beta$}}} & \Sigma(x)
+		\end{array}$
+	\end{center}
+	where $a$ is a realization of $\Sigma(x)$ in some $\Lang$-structure $M$ such that $(M,a) \models \Sigma$ and $tp(a): [\varphi]_\equiv \mapsto \text{truth value of $\varphi(a)$ in $M$}$.
+
+	Indeed:
+
+	\begin{itemize}
+		\item $A_p$ is consistent: if $p \in \SclassL$ and $\varphi_0, \cdots, \varphi_{n-1} \in A_p$ then $p ( \bigwedge_{i<n} [\varphi_i]_\equiv)=\bigwedge_{i<n}p([\varphi_i]_\equiv)=1$, so it cannot be that $\bigwedge_{i<n}\varphi_i \equiv \bot$ (because every homomorphism sends $\bot$ to $0$) and then there exists an $\Lang$-structure $M$ and $a \in M^x$ such that
+		$$M \not\models \bigwedge_{\substack{i<n}} \varphi_i(a) \leftrightarrow \bot$$
+		that means that $M \models \varphi_i(a)$ for every $i<n$. So $A_p$ is finitely consistent and then consistent by compactness;
+		\item $A_p$ is maximal: given $\varphi \in \Lclass$ either $p(\varphi]_\equiv)=0$ ($\varphi \notin A_p)$ or $p([\varphi]_\equiv)=1$ ($\varphi \in A_p$);
+		\item $\beta$ is well defined (two elements realizing $\Sigma$ define the same type);
+		\item $\alpha \circ \beta=id$ because $\alpha \circ \beta(\Sigma) \supseteq \Sigma$ and $\Sigma$ is maximal;
+		\item $\beta \circ \alpha=id$ since we can see $p$ as an ultrafilter (see remark \ref{remm1}) and ultrafilters are maximal.
+	\end{itemize}
+
+	Similarly, we have a correspondence between
+
+	$$S_x (\text{T}) \longleftrightarrow \{\text{Maximal consistent sets of $\Lclass$ formulas consistent with T}\}.$$
+
+	\subsection{(A version of) Gelfand duality}
+
+	Gelfand duality is a cousin of Stone duality but for general compact Hausdorff spaces (and even for totally compact, Hausdorff spaces in a more general version).
+
+	On the algebraic side, clasical Gelfand duality is about commutative, unital $C^*$-algebras, but it works as well for other related algebraic structures, such as real $C^*$-algebras, MI-spaces and order unit vector lattices.
+
+	First we start with some definitions.
+
+	\begin{definition}{}
+		\leavevmode
+		\begin{itemize}
+			\item An order vector space is a real vector space $V$ together with a partial order $\leq$ such that for every $x,y,z \in V$ and $\lambda \geq 0$, if $x \leq y$ then $x+z \leq y+z$ and $\lambda x \leq \lambda y$;
+			\item A vector lattice (or Riesz space) is an order vector space in which every pair of elements $x,y \in V$ has a join (ie a supremum) $x \vee y$ and a meet (ie an infimum) $x \wedge y$;
+			\item An order vector space is Archimedean if for every $v \in V$, if the set $\{\lambda v \, : \, \lambda \geq 0\}$ is upper bounded (ie there exists $u \in V$ such that $\lambda v \leq u$ for every $\lambda \geq 0$), then $v \leq 0$;
+			\item An element $a \in V$ of an order unit vector space is an order unit if for every $v \in V$ there is $\lambda \geq 0$ such that $v \leq \lambda a$;
+			\item An order unit (vector) space is an Archimedean order vector space with a distinguished order unit $1$;
+			\item An order unit (vector) lattice is an order unit space which is also a vector lattice.
+		\end{itemize}
+	\end{definition}
+
+	Now let $(V,\leq,1)$ an order unit space. For $v \in V$ define
+
+	\begin{center}
+		$\norm{v}=\inf \{\lambda \geq 0 \, : \, -\lambda \cdot 1 \leq v \leq \lambda \cdot 1\}$.
+	\end{center}
+
+	Note that it is well defined since $\{\lambda \geq 0 \, : \, -\lambda \cdot 1 \leq v \leq \lambda \cdot 1\} \neq \emptyset$ because $1$ is an order unit. Moreover $\norm{\cdot}$ is a norm on the vector space $V$:
+
+	\begin{itemize}
+		\item $\norm{v} \geq 0$;
+		\item For every $\lambda' \geq 0$ $\norm{\lambda' v}= \inf \{\lambda \geq 0 \, : \, -\lambda \cdot 1 \leq \lambda' v \leq \lambda \cdot 1\}=\inf \{\lambda' \lambda \geq 0 \, : \, -\lambda \cdot 1 \leq v \leq \lambda \cdot 1\}= \lambda' \norm{v}$;
+		\item
+		\mathleft
+		$\begin{aligned}
+			\norm{v+w} &= \inf \{\lambda \geq 0 \, : \, -\lambda \cdot 1 \leq v+w \leq \lambda \cdot 1\}=\inf \{\lambda+\lambda' \geq 0 \, : \, -(\lambda+\lambda') \cdot 1 \leq v+w \leq (\lambda+\lambda') \cdot 1\} \\
+			&\leq \inf \{\lambda+\lambda' \geq 0 \, : \, -\lambda \cdot 1 \leq v \leq \lambda \cdot 1 \text{ and } -\lambda' \cdot 1 \leq w \leq \lambda' \cdot 1 \} \\
+			&\leq \inf \{\lambda \geq 0 \, : \, -\lambda \cdot 1 \leq v \leq \lambda \cdot 1\} + \inf \{\lambda' \geq 0 \, : \, -\lambda' \cdot 1 \leq w \leq \lambda' \cdot 1\}= \lambda \norm{v} + \lambda' \norm{w};
+		\end{aligned}$
+		\item It is positive definite: if $\norm{v}=0$ then for every $\lambda>0$ $-1 \leq \frac{1}{\lambda} v \leq 1$, so by the Archimedean property $v=0$.
+	\end{itemize}
+
+	From now on, we will always implicitly equip an order unit space $A$ with this norm. In particular, if we say that $A$ is complete, we mean with respect to $\norm{\cdot}$. So $A$ is complete if $(A,\norm{\cdot})$ is a Banach space.
+
+	\begin{example}{Continuous real functions from a compact Hausdorff space}
+		Let $X$ be a compact Hausdorff space. Then $C(X)=C(X,\mathbb{R})$ is an order unit vector lattice:
+		\begin{itemize}
+			\item $f \leq g$ if $f(x) \leq g(x)$ for every $x \in X$;
+			\item $1$ is the constant function $1$;
+			\item $f \vee g$ is the pointwise join defined by $(f \vee g)(x)=\max \{f(x),g(x)\}$;
+			\item $f \wedge g$ is the pointwise meet;
+			\item By definition $\norm{f}$ coincides with $\norm{f}_\infty$.
+		\end{itemize}
+	\end{example}
+
+	\begin{definition}{Character of an order unit vector lattice}
+		Let $A$ an order unit vector lattice. A function $p:A \to \mathbb{R}$ will be called a character if it is a morphism of order unit vector lattices, ie:
+		\begin{itemize}
+			\item $p$ is linear;
+			\item $p$ is unital, ie $p(1_A)=1$;
+			\item $p(a \vee b)=p(a) \vee p(b)$;
+			\item $p(a \wedge b)=p(a) \wedge p(b)$.
+		\end{itemize}
+	\end{definition}
+
+	In particular, it respects the order and it is positive, ie if $a \geq 0$ then $p(a) \geq 0$. Also, $p$ is bounded of norm $1$ (as a linear transformation in a normed space), in fact if $a \in A$ then $a \leq \norm{a} \cdot 1$, so $p(a) \leq \norm{a} \cdot p(1_A)=\norm{a}$, so $\norm{p} \leq 1$ but $p(1_A)=1$ and so $\norm{p}=1$ (here we mean the operator norm). In particular $p:(A,\norm{\cdot}) \to (\mathbb{R},\norm{\cdot})$ is continuous.
+
+	\begin{definition}{Spectrum of an order unit vector lattice}
+		The spectrum of an order unit unit lattice $A$ is the set $\text{Spec}(A)$ of all characters of $A$.
+	\end{definition}
+
+	We may view $\text{Spec}(A)$ as a closed subset of the unit ball (in fact, the unit space) $A^*$ (topological dual of $(A,\norm{\cdot})$) or as a closed subset of $\prod_{\substack{a \in A}} [-\norm{a},\norm{a}]$ (where we see $p$ as $(p(a))_{a \in A}$) with the trace of the product topology, which is the same as the $\text{weak}^*$ topology of $A^*$ (the topology of the pointwise convergence, ie $p_i \to p \iff p_i(a) \to p(a)$ for every $a \in A$). In fact:
+
+	\begin{itemize}
+		\item If $p_i \in \text{Spec}(A)$ is net converging to $p$ then for instance $p(a \vee b)=\lim_i p_i(a \vee b)=\lim_i p_i(a) \vee p_i(b)=p(a) \vee p(b)$ and the same for $\wedge$ and linearity. By the same argument $p(1)=1$;
+		\item We can also see it like this:
+		\begin{center}
+			$\text{Spec}(A)=\scalebox{2}{$\bigcap$}_{\substack{{a,b \in A}}} \left\{ p \in \prod_{\substack{a \in A}} [-\norm{a},\norm{a}] \, : \, \left\{
+			\begin{array}{@{}l@{}}
+				p \text{ is linear} \\
+				p(1_A)=1 \\
+				p(a \vee b)=p(a) \vee p(b) \\
+				p(a \wedge b)=p(a) \wedge p(b) \\
+			\end{array} \right. \right\}.$
+		\end{center}
+
+	\end{itemize}
+
+	So by Alaouglu (or Tychonoff) $\text{Spec}(A)$ is compact and Hausdorff.
+
+	\begin{remark}{}
+		\leavevmode
+		\begin{itemize}
+			\item Every morphism $\varphi:A \to B$ between order unit vector lattices induces a continuous function $\varphi^*:\text{Spec}(B) \to \text{Spec}(A)$, $p \mapsto p \circ \varphi$;
+			\item Every continuous function $f:X \to Y$ between compact Hausdorff spaces induces a morphism $f^*:C(Y) \to C(X)$, $h \mapsto h \circ $ of order unit vector lattices;
+			\item The functors
+			\begin{center}
+				$\begin{array}{rcl}
+					A & \rightarrow & \text{Spec}(A)  \\
+					\varphi & \mapsto & \varphi^*
+				\end{array}
+				\quad \text{and} \quad
+				\begin{array}{rcl}
+					X & \rightarrow & C(X)  \\
+					f & \mapsto & f^*
+				\end{array}$
+			\end{center}
+			are controvariant functors.
+		\end{itemize}
+	\end{remark}
+
+	\begin{lemma}{} \label{lem9}
+		Let $A$ be an order unit vector lattice. Then for every $a \in A$ there is $p \in \text{Spec}(A)$ such that $p(a)=\norm{a}$ (in particular if $a \neq 0$ there is $p \in \text{Spec}(A)$ such that $p(a) \neq 0$).
+	\end{lemma}
+
+	\begin{proof}
+		Not seen.
+	\end{proof}
+
+	\begin{theorem}{Vector lattice Gelfand duality}
+		The controvariant functors $A \mapsto \text{Spec}(A)$ and $X \mapsto C(X)$ form a duality between the category of complete order unit vector lattices and the category of Hausdorff compact spaces.
+	\end{theorem}
+
+	\begin{proof}
+		As for Stone duality, we show that we have (natural) isomorphisms $A \xrightarrow{\sim} \text{C}(\text{Spec}(A))$ and $X \xrightarrow{\sim} \text{Spec}(\text{C}(X))$. First consider
+		\begin{center}
+			$\begin{array}{rcl}
+				\text{hat}:A & \rightarrow & \text{C}(\text{Spec}(A))  \\
+				a & \mapsto & \hat{a}:p \mapsto p(a)
+			\end{array}$.
+		\end{center}
+		We have that:
+		\begin{itemize}
+			\item hat is a morphism of order unit vector lattices: for example $\widehat{a \vee b}(p)=p(a \vee b)=p(a) \vee p(b)= \hat{a}(p) \vee \hat{b}(p)$ (similar checks for $\wedge$, linearity and unit);
+			\item hat is injective and even isometric:
+			$$\norm{a}_\infty=\sup_{p \in \text{Spec}(A)} |\hat{a}(p)|=\sup_{p \in \text{Spec}(A)} |p(a)| \leq \norm{a}$$
+			where the last $\leq$ comes from $\norm{p}=1$. On the other side, $\sup_{p \in \text{Spec}(A)} |p(a)| \geq \norm{a}$ by the lemma \ref{lem9}, so $\norm{\hat{a}}_\infty=\norm{a}$;
+			\item It is surjective: its image is a vector sublattice of $C(\text{Spec}(A))$ containing the constants and separating points (if $p \neq q$ there exists $a \in A$ such that $\hat{a}(p)=p(a) \neq q(a)=\hat{a}(q)$). By Stone-Weierstrass (lattice version), the image is dense in $C(\text{Spec}(A))$. The image is also closed: if $\widehat{a_n} \to f \in \text{C}(\text{Spec}(A))$ in $\norm{\cdot}_\infty$, then $\widehat{a_n}$ is a Cauchy sequence in $\norm{\cdot}_\infty$ and so $a_n$ is a Cauchy sequence in $\norm{\cdot}$ (hat is isometric), so by completeness of $A$ there exists $a \in A$ such that $a_n \to a$ and by continuity of hat $\hat{a}=f$.
+			\item $\text{hat}^{-1}$ is also a morphism: take $f,g \in \text{C}(\text{Spec}(A))$; then $f=\hat{a}, g=\hat{b}$. We have
+			$$\text{hat}^{-1}(f \vee g)= \text{hat}^{-1}(\hat{a} \vee \hat{b})=\text{hat}^{-1}(\widehat{a \vee b})=a \vee b=\text{hat}^{-1}(f) \vee \text{hat}^{-1}(g)$$
+			and similarly for $\wedge$, linearity and the unit. Since $\text{hat}^{-1}$ respects $\vee$ and $\wedge$, it respects also the order.
+		\end{itemize}
+
+		Now consider
+		\begin{center}
+			$\begin{array}{rcl}
+				\pi:X & \rightarrow & \text{Spec}(\text{C}(X)) \\
+				x & \mapsto & p_x: f \mapsto f(x)
+			\end{array}$.
+		\end{center}
+		We have that:
+		\begin{itemize}
+			\item It is continuous: if $x_i \to x$ then $p_{x_i}(f)=f(x_i) \to f(x)=p_x (f)$, so $p_{x_i} \to p_x$;
+			\item It is injective: if $x \neq y$ then by Urysohn's lemma there exists $f$ such that $f(x) \neq f(y)$;
+			\item It is surjective: since $\pi$ is continuous and $X$ is compact, its image is closed and so it suffices to show that its image is dense. Given $p \in \text{Spec}(\text{C}(X))$, a basic neighborhood of $p$ is of the form $U=\{q \in \text{Spec}(X) \, : \, |q(f_i) - r_i| \leq \epsilon \, \forall i < n\}$ for some $f_0, \dots, f_{n-1} \in \text{C}(X)$ and $\epsilon > 0$, where $r_i=p(f_i)$. Let $f= \bigvee_{\substack{i<n}}|f_i - r_i| \in \text{C}(X)$. Then $p(f)=0$ and if $f(x) \geq \epsilon$ for every $x \in X$ then $p(f) \geq p(\epsilon)=\epsilon$, which is not the case. Therefore there exists $x \in X$ such that $f(x) \leq \epsilon$ and so $p_x \in U$, ie the image of $\pi$ is dense.
+		\end{itemize}
+	\end{proof}
+
+	\subsection{The unit vector lattice of continuous formulas}
+
+	Let $\mathcal{L}$ be a metric signature and $x$ a tuples of variables. We denote $\Lcont$ the set of continuous logic $\mathcal{L}$-formulas with free variables in $x$.
+
+	We define a preorder $\leq$ of $\Lcont$ by $\varphi \leq \psi$ if $\varphi^M(a)=\psi^M(a)$ for every $\mathcal{L}$ structure $M$ and $a \in M^x$ (ie $\models \sup_x (\varphi-\psi) \leq 0$). We may write $\varphi \equiv \psi$ if $\varphi \leq \psi$ and $\psi \leq \varphi$. In practice, we identify $\varphi$ and $\psi$ if $\varphi \equiv \psi$ and often we (still) write $\Lcont$ for $\sfrac{\Lcont}{\equiv}$. The preorder $\leq$ passes to the quotient and it forms an order unit vector lattice $(\Lcont, \leq,1,\vee,\wedge)$ where $1$ is the (class of the) constant formula $1$ and $\wedge$ and $\vee$ corresponds respectively to $\min$ and $\max$ (as connectives): for instance $[\varphi]_\equiv \wedge [\psi]_\equiv=[\varphi \wedge \psi]_\equiv$ (exercise).
+
+	\begin{definition}{Continuous types in the language $\Lang$}
+		The space of (continuous) types in the language $\mathcal{L}$, in the variables $x$ is $\ScontL=\spec(\Lcont)$.
+	\end{definition}
+
+	Given an $\Lang$ theory $T$, we define a preorder $\leq_T$ on $\Lcont$ by $\varphi \leq_T \psi$ if $T \models \sup_x (\varphi-\psi) \leq 0$. We write $\varphi \equiv_T \psi$ if $\varphi \leq_T \psi$ and $\psi \leq_T \varphi$. We define $\LcontT= \sfrac{\Lcont}{\equiv}$ with the induced order $\leq$ and unit $1$ and operations $\wedge$ and $\vee$. It is again an order unit vector lattice.
+
+	\begin{definition}{Continuous types of a theory $T$}
+		The space of types of $T$, in the variables $x$, is $\ScontT=\spec(\LcontT)$.
+	\end{definition}
+
+	\begin{remark}{}
+		The quotient map $\sfrac{\Lcont}{\equiv} \to \LcontT$ is a surjective morphism of order unit vector lattices. Dually, it induces an inclusion $\ScontT \subseteq \ScontL$ where $\ScontT$ corresponds to the characters $p$ on $\Lcont$ such that $p(\varphi) \geq 0$ whenever $\varphi \geq_T 0$.
+	\end{remark}
+
+	More generally, if $T_0 \subseteq T_1$ then $\Scont(T_1) \subseteq \Scont(T_0)$.
+
+	Given a model $M \models T$ and $a \in M^x$, we define the type of $a$ (in $M$) as the function $\tp(a):\Lcont \to \mathbb{R}$, $\varphi(x) \mapsto \varphi^M(a)$. Then $\tp(a) \in \ScontT$.
+
+	We say that a tuple $a \in M^x$ realizes a type $p \in \ScontT$ if $\tp(a)=p$. We may also write that $a \models p$.
+
+	\begin{lemma}{Realizing types}{\label{lem15}}
+		Every type $p \in \ScontT$ is realized by some tuple in some model of $T$.
+	\end{lemma}
+
+	\begin{proof}
+		Consider the set if conditions
+		$$\Sigma(x)=\{\varphi(x) \leq 0 \, : \, \varphi \in \Lcont, \, p(\varphi) \leq 0\}$$
+		and note that it suffices to show that it is consistent (in particular $\Sigma(x) \models T$ since $p \in \ScontT$). As this set $\Psi=\{\varphi \, : \, p(\varphi) \leq 0\}$ is closed under $\vee$ and $\Sigma=\Psi \leq 0$, by compactness it suffices to see that for every $\epsilon > 0$ and $\varphi \in \Psi$ there exists $M$ and $a \in M^x$ such that $\varphi^M(a) \leq \epsilon$. If this is not the case then we would have some $\epsilon > 0$ such that $\varphi \geq \epsilon$, but then $p(\varphi) \geq \epsilon$, contradicting that $\varphi \in \Psi$.
+	\end{proof}
+
+	It follows (as in the classical case) that we have a correspondence
+	$$\ScontT \leftrightarrow \{\text{maximal sets of $\Lcont$-formulas consistent with $T$}\}.$$
+
+	Let $\ContPred$ denote the collection of $\mathcal{L}$-definable predicates in models of $T$ (ie uniform limits of formulas modulo $T$) in the variables $x$.
+
+	\begin{remark}{Characterization of the norm in $\LcontT$}
+		The "sup norm of models of $M$", defined by
+		$$\norm{\varphi}_T=\sup\{|\varphi^M(a)| \, : \, a \in M^x, \, M \models T\}$$
+		coincides in $\LcontT$ with its natural norm as an order unit vector lattice
+		$$\norm{\varphi}_T ^\text{vl}=\inf\{\lambda \geq 0 \, : \, -\lambda \leq_T \varphi \leq_T \lambda\}.$$
+		In fact:
+		\begin{itemize}
+			\item $|\varphi^M(a)| \leq \norm{\varphi}_T ^\text{vl}$ for every $M \models T$ and $a \in M^x$, so $\norm{\varphi}_T \leq \norm{\varphi}_T ^\text{vl}$;
+			\item By definition $|\varphi| \leq_T \norm{\varphi}_T$, so $\norm{\varphi}_T ^\text{vl} \leq \norm{\varphi}_T$.
+		\end{itemize}
+	\end{remark}
+
+	The norm $\norm{\cdot}_T$ gives the notion of uniform convergence that we use when we define definable predicates. In other words $\ContPred$ is the completion of $\LcontT$ with respect to $\norm{\cdot}_T$. By duality, we can identify
+	$$\ContPred \simeq \text{C}(\ScontT).$$
+	In other words, every definable predicate $\psi:M^x \to \mathbb{R}$ factors as follows:
+
+	\[\begin{tikzcd}
+		{M^x} & {\mathbb{R}} \\
+		{\Scont(T)}
+		\arrow["\psi", from=1-1, to=1-2]
+		\arrow["{\tp(\cdot)}"', from=1-1, to=2-1]
+		\arrow["{\hat{\psi} \, (\text{cont})}"', from=2-1, to=1-2]
+	\end{tikzcd}\]
+	and conversely, every continuous function $\hat{\psi}: \ScontT \to \mathbb{R}$ induces a definable predicate in models of $T$.
+
+	\begin{definition}{Density character of a language modulo a theory}
+		Let $T$ a continuous $\mathcal{L}$-theory. The density character of $\mathcal{L}$ modulo $T$ is
+		$$\mathfrak{d}_T(\Lang)= \sup\{\mathfrak{d}(\LcontT) \, : \, x \text{ finite}\}.$$
+	\end{definition}
+
+	We say that $T$ has a separable language if $\mathfrak{d}_T(\Lang)= \aleph_0$.
+
+	\begin{remark}{}
+		We have that $T$ has a separable language language if and only if $\ScontT$ is metrizable. In fact, it can be showed in the Gelfand duality metrizable that compact Hausdorff spaces correspond to separable order unit vector lattices and vice versa.
+	\end{remark}
+
+	\subsection{Types with parameters}
+
+	\begin{definition}{Continuous types with parameters}
+		Let $M$ be a $\Lang$-structure, $A \subseteq M$. We denote by $\Lcont(A)=\Lcont(D_A ^\text{cont})$ in the language $\Lang(A)$. The space of types of $M$ with parameters in $A$, in the variables $x$, is the type space of the $\Lang(A)$-theory $D_A ^\text{cont}$, which is $\text{Th}_{\Lang(A)} ^\text{cont}(M)$. We denote it by $\Scont(A)=\Scont(D_A ^\text{cont})$.
+	\end{definition}
+
+	Given $N \succeq^\text{cont} M$ and $b \in N^x$, we denote by $\tp(\sfrac{b}{A})$ the $\Lang(A)$-type of $b$ (ie, seeing $N$ as an $\Lang(A)$-structure). In other words, $\tp(\sfrac{b}{A})$ is the function:
+	\begin{center}
+		$\begin{array}{rcl}
+			\Lcont(A) & \to & \mathbb{R} \\
+			\varphi(x,a) & \mapsto & \varphi^N(b,a)
+		\end{array}$.
+	\end{center}
+	Since $N \models D_A ^\text{cont}$ (as $N \succeq^\text{cont} M$), we have that $\tp(\sfrac{b}{A}) \in \Scont(A)$.
+
+	\begin{remark}{}
+		If $A = \emptyset$, then $\Scont(A)=\Scont(\text{Th}(M))$.
+	\end{remark}
+
+	Moreover, by the identification of types with maximal sets of formulas consistent with $T$, we have that:
+	\begin{itemize}
+		\item $S_0(T)=\{\text{completions of $T$}\}$;
+		\item $S_0 ^\text{cont}(A)=\{D_A ^\text{cont}\}$.
+	\end{itemize}
+
+	\begin{lemma}{Realizing types in elementary extensions}
+		Let $T$ a continuous theory, $M \models T$ and $A \subseteq M$. Then any $p \in \Scont(A)$ is realized in some elementary extension $N \succeq^\text{cont} M$, that is
+		$$\Scont(A)=\{\tp(\sfrac{b}{A}) \, : \, N \succeq^\text{cont}M, \, b \in N^x\}.$$
+	\end{lemma}
+
+	\begin{proof}
+		Every $p \in \Scont(A)$ is realized in some model $K \models D_A^\text{cont}$ by some $b \in K^x$ by the lemma \ref{lem15}. Since $K \models D_A^\text{cont}$, we have a partial elementary map $A \subseteq M \to K$, given by $a \mapsto c_a ^K$. By amalgamation, there is an elementary extension $f:K \to N$ extending the (partial) inverse of this map:
+		\[\begin{tikzcd}
+			N && K \\
+			& {A \subseteq M}
+			\arrow["f"', from=1-3, to=1-1]
+			\arrow[from=2-2, to=1-1]
+			\arrow[dashed, from=1-3, to=2-2]
+		\end{tikzcd}\]
+		Now take $b'=f(b) \in N^x$. Then $b' \models p$:
+		$$\varphi(x,a)^p=\varphi(b,a)^K=\varphi(f(b),f(c_a^K))^N=\varphi(b',a)^N$$
+		as desidered.
+	\end{proof}
+
+	\begin{lemma}{}
+		Let $A \subseteq M$. The types in $\Scont(A)$ realized in $M$ are dense in $\Scont(A)$, that is
+		$$\Scont(A)=\overline{\{\tp(\sfrac{b}{A}) \, : \, b \in M^x\}}$$
+	\end{lemma}
+
+	\begin{remark}{}
+		Given $p \in \Scont(A)$, a basic neighborhood of $p$ of the form
+		$$\{q \in \Scont(A) \, : \, |\varphi_i ^p - \varphi_i^q| \leq \epsilon \, \forall i<n\}$$
+		for some $\epsilon>0$ and $\Lang(A)$-formulas $\varphi_0,\dots,\varphi_{n-1}$, can be written as
+		$$\{q \in \Scont(A) \, : \, \psi^q < 0\}$$
+		where $\psi=\bigvee_{i<n} |\varphi_i ^p - \varphi_i| - \epsilon$. This comes from the fact that
+		$$p(|\varphi|)=p(\varphi \vee - \varphi)=p(\varphi) \vee -p(\varphi)=|p(\varphi)|.$$
+	\end{remark}
+
+	\begin{proof}
+		Let $p \in \Scont(A)$. A basic neighborhood $U$ of $p$ is of the form
+		$$U=\{q \in \Scont(A) \, : \, \psi^q <0\}$$
+		where $\psi^p <0$, by the previous remark. We want to find $b \in M^x$ such that $\psi(b)<0$. If there is none, then $M \models \psi \geq 0$ and so $D_A ^\text{cont} \models \psi \geq 0$, but then $p(\psi) \geq 0$, contradiction.
+	\end{proof}
+
+	\subsection{Maps between types spaces}
+
+	\subsubsection{Variable restriction maps}
+
+	Given $x,y$ tuples of variables, we have a canonical variable restriction map
+
+	\begin{center}
+		$\begin{array}{rcl}
+			\pi_{x}: \text{S}_{xy} ^\text{cont}(A) & \to & \Scont(A)  \\
+			p & \mapsto & p_{|\Lcont(A)}
+		\end{array}$.
+	\end{center}
+
+	This map is surjective, continuous and open:
+
+	\begin{itemize}
+		\item surjective: take $q \in \Scont(A)$, realize it by $a \in N^x$ in some $N \succeq^\text{cont} M$. Take any $b \in N^y$, set $p=\tp(\sfrac{a,b}{A})$. Then $\pi_x(p)=\tp(\sfrac{a}{A})=q$;
+		\item continuous: if $U=\{q \in \Scont(A) \, : \, \psi^q <0\}$, then $\pi_x ^{-1}(U)=\{q \in \text{S}_{xy} ^\text{cont} \, : \, \psi^q <0\}$ is open. Continuity can also be proved using nets;
+		\item open: if $U=\{q \in \text{S}_{xy} ^\text{cont}(A) \, : \, \psi(x,y)^q <0\}$, then $\pi_x(U)=\{q \in \Scont(A) \, : \, (\inf_y \psi(x,y))^q <0\}$. In fact:
+		\begin{itemize}
+			\item $\subseteq$: if $\psi(x,y)^q < 0$, then $(\inf_y \psi(x,y))^{\pi_x(q)}<0$;
+			\item $\supseteq$: take $a \in N^x$, $N \succeq^\text{cont} M$, $a \models q$. Then $N \models \inf_y \psi(a,y) < 0$, so there is $b \in N^y$ such that $\psi^N(a,b)<0$. Now take $p=\tp(\sfrac{a,b}{A}) \in \text{S}_{xy} ^\text{cont}(A)$. Then $p \in U$ and $\pi_x(p) =\tp(\sfrac{a}{A})=q$.
+		\end{itemize}
+	\end{itemize}
+
+	\subsubsection{Parameter restriction maps}
+
+	Let $A \subseteq B \subseteq M \models T$ with $T$ a continuous theory. We have a canonical parameter restriction map
+	\begin{center}
+		$\begin{array}{rcl}
+			\Scont(B) & \to & \Scont(A) \\
+			p & \mapsto & p_{|\Lcont(A)}
+		\end{array}$
+	\end{center}
+
+	This map is surjective and continuous (exercise), but typically not open.
+
+	\subsection{Realizing (many) types}
+
+	\begin{lemma}{}\label{lem23}
+		Let $x$ be a countable variable. Let $M$ be an $\Lang$-structure, $A \subseteq M$ and $T=\text{Th}^\text{cont}(M)$. Then there is $N \succeq^\text{cont} M$ such that every type in $\Scont(A)$ is realized in $N$, and
+		$$\mathfrak{d}(N) \leq \mathfrak{d}(M)+|\Scont(A)| \leq \mathfrak{d}(M)+2^{\mathfrak{d}(A)+\mathfrak{d}_T(\Lang)}.$$
+	\end{lemma}
+
+	\begin{proof}
+		First note that
+		$$\mathfrak{d}_{D_A ^\text{cont}}(\Lcont(A)) \leq \mathfrak{d}(A)+\mathfrak{d}_T(\Lang).$$
+		Now let $\mathcal{F} \subseteq \Lcont(A)$ be dense with $|\mathcal{F}| \leq \mathfrak{d}(A)+\mathfrak{d}_T(\Lang)$. Then
+		$$|\Scont(A)| \leq |\mathbb{R}^\mathcal{F}| \leq 2^{\mathfrak{d}(A) + \mathfrak{d}_T(\Lang)}.$$
+		For $p \in \Scont(A)$ let $\Sigma_p(x_p)=\{\varphi(x_p)=\varphi^p \, : \, \varphi \in \Lcont(A)\}$, where $x_p$ is a new tuple of variables of the same kind of $x$. Then $D_M ^\text{cont} \cup \bigcup_{p \in \Scont(A)} \Sigma_p(x_p)$ is approximately (up to $\epsilon$) realized in $M$ by density of realized types, thus it is consistent by compactness. Take $N'$ realizing it, with interpretations $a_p$ for $x_p$. Note that $N' \succeq^\text{cont} M$. Now we use downward Löwenheim-Skolem to pass to $N$ the appropriate density character (containing $M$ and all the $a_p$).
+	\end{proof}
+
+	\begin{definition}{$\kappa$-saturated models}
+		Let $\kappa$ an infinite cardinal. Let $M$ an $\Lang$-structure. We say that $M$ is $\kappa$-saturated if for every $A \subseteq M$ with $|A| < \kappa$, $M$ realizes every type in $\Scont(A)$ for $|x|=1$ (ie $x$ is a single variable in each sort).
+
+		If in addition $\kappa=\mathfrak{d}(M)$, then we say that $M$ is saturated.
+	\end{definition}
+
+	\begin{proposition}{}
+		Let $M$ be $\kappa$-saturated. Then for every $A \subseteq M$ with $\mathfrak{d}(A) < \kappa$ and every tuple of variables $x$ with $|x| \leq \kappa$ every $p \in \Scont(A)$ is realized in $M$.
+	\end{proposition}
+
+	\begin{proof}
+		Let $A_0 \subseteq A$ be dense with $|A_0| <\kappa$. Then $\Lcont(A_0)$ is dense in $\Lcont(A)$, hence $\Scont(A_0)=\Scont(A)$ (ie the parameter restriction map is also injective and thus an homeomorphism since $\Scont(A)$ is compact and $\Scont(A_0)$ is Hausdorff). Now let $x=(x_i)_{i<\kappa}$ and $p \in \Scont(A_0)$. Given $\alpha<\kappa$, we write $x_{<\alpha}=(x_i)_{i<\alpha}$. Let $\pi_\alpha:\Scont(A_0) \to \text{S}_{x_{<\alpha}}^\text{cont}(A_0)$ be the variable restriction map. Let $p_\alpha=\pi_\alpha(p)$ (so $p_0=D_{A_0}^\text{cont}$). We will build $(a_i)_{i<\kappa} \in M^x$ realizing $p$. By induction, suppose that $(a_i)_{i<\alpha}$ has been defined with the property that $(a_i)_{i<\alpha} \models p_\alpha$. We want to define $a_\alpha$. Let $p_{\alpha}'=p((a_i)_{i<\alpha},x_\alpha) \in \text{S}_{x_\alpha}^\text{cont}(A_0,(a_i)_{i<\alpha})$. Note that $p_{\alpha}'$ is a type in one variable and $|A_0 \cup (a_i)_{i<\alpha}| < \kappa$, so by $\kappa$-saturation there is $a_\alpha$ realizing $p_{\alpha}'$, ie $(a_i)_{i \leq \alpha} \models p_{\alpha+1}$. In the end $(a_i)_{i<\kappa} \models p$.
+	\end{proof}
+
+	\begin{remark}{}
+		If $M$ is not compact (ie some sort is not compact) and $M$ is $\kappa$-saturated, then $\kappa \leq \mathfrak{d}(M)$.
+
+		Indeed, as $M$ is not compact we have $(a_i \, : \, i \in \mathbb{N}) \subseteq M$ is some sort and $\epsilon>0$ such that $d(a_i,a_j) \geq \epsilon$ for every $i \neq j$. Now consider the set if conditions $\{d(x_i,x_j) \geq \epsilon \, : \, i < j < \kappa\}$. It is finitely satisfiable, hence implied by some type $p \in \text{S}_{(x_i)_{i<\kappa}} ^\text{cont}(\emptyset)$. By the proposition, $p$ is realized in $M$, so we have that $(a_i)_{i<\kappa} \subseteq M$ with $d(a_i,a_j) \geq \epsilon$ for every $i<j$. Hence $\mathfrak{d}(M) \geq \kappa$.
+	\end{remark}
+
+	\begin{corollary}{}
+		If $M$ is $\kappa$-saturated and $N$ is elementary equivalent to $M$ and has $\mathfrak{d}(N) \leq \kappa$, then there is an elementary embedding of $N$ into $M$ (we say that $\kappa$-saturated models are $\kappa^+$-universal).
+	\end{corollary}
+
+	\begin{proof}
+		Take a tuple $(a_i)_{i<\kappa} \in N^x$ dense in $N$ and consider $p=\tp((a_i)_{i<\kappa}) \in \Scont(\text{Th}(M))=\Scont(\text{Th}(N))$. By the proposition $M$ realizes $p$, say by some tuple $(b_i)_{i<\kappa} \in M^x$. Then the isometric map $N \to M$, $a_i \mapsto b_i$ is an elementary embedding.
+	\end{proof}
+
+	\begin{lemma}{}
+		Let $\kappa$ be an uncountable cardinal. Let $M$ be an $\Lang$-structure. Suppose $M_0 \subseteq M$ is dense and $M$ realizes any type in $\Scont(B)$ for every $B \subseteq M_0$ with $|B|<\kappa$ and $|x|=1$. Then $M$ is $\kappa$-saturated.
+	\end{lemma}
+
+	\begin{proof}
+		Let $A \subseteq M$ with $|A|<\kappa$. Then there is $B \subseteq M_0$ with $|B|<\kappa$ and $A \subseteq \overline{B}$. Since the restriction map $\Scont(\overline{B}) \to \Scont(B)$ is an homeomorphism, $M$ realizes every type in $\Scont(\overline{B})$. Hence it realizes every type in $\Scont(A)$ (because the restriction map $\Scont(\overline{B}) \to \Scont(A)$ is surjective).
+	\end{proof}
+
+	\begin{proposition}{}{\label{prop30}}
+		Let $M$ be an $\Lang$-structure, $\kappa$ an infinite cardinal. Suppose that $\kappa \geq \mathfrak{d}_{\text{Th}(M)}(\Lang)$ and $\mathfrak{d}(M) \leq 2^\kappa$. Then $M$ admits a $\kappa^+$-saturated elementary extension $N \succeq^\text{cont} M$ with $\mathfrak{d}(N) \leq 2^\kappa$.
+	\end{proposition}
+
+	\begin{proof}
+		We build an elementary chain $(M_i \, : \, i \leq \kappa^+)$ with $M_0=M$ and $\mathfrak{d}(M_i) \leq 2^\kappa$ for every $i \leq \kappa^+$, together with a dense subset $M_i ' \subseteq M_i$ with $|M_i'| \leq 2^\kappa$, such that for all $i < \kappa^+$, $M_{i+1}$ realizes every type in $\Scont(A)$ for each $A \subseteq M_i'$ with $|A|<\kappa$. At the limit stage, we take the closed union (and use Tarski's chain lemma). At successor stages, we apply the lemma \ref{lem23} to obtain $M_{i+1}$ realizing every $p \in \bigcup\{\Scont(A) \, A \subseteq M_i', |A| \leq \kappa\}$ and having size at most
+
+		\begin{align*}
+			\mathfrak{d}(M_{i+1}) &= \mathfrak{d}(M_i)+|\bigcup\{\Scont(A) \, A \subseteq M_i', |A| \leq \kappa\}| \leq \mathfrak{d}(M_i) + 2^{\mathfrak{d}_{\text{Th}(M)}(\Lang)+\kappa} \cdot \mathfrak{d}(M_i)^\kappa \\
+			&\leq 2^\kappa+2^{\kappa+\kappa} \cdot 2^\kappa =2^\kappa.
+		\end{align*}
+		Then choose $M_{i+1}' \subseteq M_{i+1}$ dense with $|M_{i+1}|\leq2^\kappa$. In the end take $N=M_{\kappa^+}$, $N'= M_\kappa'=\bigcup_{i<\kappa^+} M_i'$. Then $N' \subseteq N$ is dense and $\mathfrak{d}(N) \leq |N'| \leq 2^\kappa$. And if $A \subseteq N'$, $|A|<\kappa^+$, then by regularity of $\kappa^+$, there is $i<\kappa^+$ such that $A \subseteq M_i'$. Then every $p \in \Scont(A)$ is realized in $M_{i+1} \preceq^\text{cont} N$. By the previous lemma, as $N'$ is dense, $N$ is $\kappa$-saturated.
+	\end{proof}
+
+	\begin{corollary}{}
+		Given a continuous and consistent theory $T$, under $GCH$ there are saturated models of cardinality $\kappa^+$ for every $\kappa \geq \mathfrak{d}_T(\Lang)$.
+	\end{corollary}
+
+	\begin{proposition}{}
+		If $M$ and $N$ are saturated, $M \equiv N$ and $\mathfrak{d}(M)=\mathfrak{d}(N)$, then $M \simeq N$.
+	\end{proposition}
+
+	\begin{proof}
+		Exercise (hint: use back and forth).
+	\end{proof}
+
+	\begin{definition}{$\kappa$-homogeneous models}
+		An $\Lang$-structure $M$ is $\kappa$-homogeneous if for every $A \subseteq M$ with $|A|<\kappa$, every partial elementary map $f:A \to M$ can be extended to an automorphism of $M$.
+	\end{definition}
+
+	\begin{exercise}{}
+		If $M$ is saturated, then it is $\mathfrak{d}(M)$ homogeneous.
+	\end{exercise}
+
+	\begin{theorem}{}
+		Let $M$ be an $\Lang$-structure and $\kappa$ an infinite cardinal. Then $M$ admits an elementary extension $N \succeq^\text{cont} M$ that is $\kappa$-saturated and $\kappa$-homogeneous.
+	\end{theorem}
+
+	\begin{remark}{}
+		If $A \subseteq M$ and $f:A \to B=f(A) \subseteq M$ is a partial elementary map, then $f$ induces an homeomorphism $f_*:\Scont(A) \to \Scont(B)$ given $\varphi(x,f(a))^{f_*(p)}=\varphi(x,a)^p$.
+
+		Indeed, since $f$ is elementary $f_*$ is well defined: if $\varphi(x,f(a))\equiv_{D_B ^\text{cont}}\psi(x',f(a'))$ then by elementarity $\varphi(x,a)\equiv_{D_A ^\text{cont}}\psi(x',a')$. The fact that $f_*(p)$ is a type and that $f_*$ is an homeomorphism is left as an exercise.
+	\end{remark}
+
+	\begin{proof}
+		Up to replacing $\kappa$ with $\kappa^+$, we can assume that $\kappa$ is regular. We build a chain $(M_i \, : \, i \leq\kappa)$ such that for each $i<\kappa$, $M_{i+1}$ is $\lambda_i=|M_i|^+ + \mathfrak{d}_{\text{Th}(M)}(\Lang)$-saturated.
+
+		We start with $M_0=M$. At limit stages we take the direct limit (closed union). At successor stages we apply the proposition~\ref{prop30}. Let $N=M_\kappa \succeq^\text{cont} M_0=M$. By regularity of $\kappa$, every $A \subseteq N$ with $|A|<\kappa$ is contained in some $M_i$ for some $i<\kappa$. Hence, every $p \in \Scont(A)$ is realized in $M_{i+1} \preceq^\text{cont} N$. So $N$ is $\kappa$-saturated.
+
+		Now let $f:A \to N$ be a partial elementary map with $|A|<\kappa$. Again, by regularity, $A \subseteq M_i$ for some $i<\kappa$. Consider an injective enumeration $b=(b_i)_{i<\lambda}$ of $M_i$ with $\lambda=|M_i|$ and let $p=\tp(\sfrac{b}{A}) \in \text{S}_\lambda ^\text{cont}(A)$. Now consider $f_*(p) \in \text{S}_\lambda ^\text{cont}(f(A))$ (see the previous remark). Take $b'=(b'_i)_{i<\lambda} \in M_{i+1}$ realizing $f_*(p)$ (this is possible since $\lambda =|M_i| < \lambda_i$ and $M_{i+1}$ is $\lambda_i$-saturated). Define $f_i:M_i \to M_{i+1}$, $b_i \mapsto b_i'$. We have that:
+		\begin{itemize}
+			\item $f \subseteq f_i$ since $M_{i+1} \models d(f_i(a),f(a))=0$;
+			\item $f_i$ is partial elementary because if $\varphi$ is a formula without parameters
+			$$\varphi(b')=\varphi((x_i)_{i<\lambda})^{f_*(p)}=\varphi((x_i)_{i<\lambda})^p=\varphi(b).$$
+		\end{itemize}
+
+		So $f_i$ is an elementary embedding extending $f$. Now consider $g_i:f_i(M_i) \to M_i \subseteq M_{i+1}$, $f_i(c) \mapsto c$ (ie $g_i=f_i ^{-1}$ on $f(M_i)$). So we have
+
+		\[\begin{tikzcd}
+			{M_i} & {M_{i+1}} \\
+			{M_i} & {f_i(M_i)} \\
+			A & {f(A)}
+			\arrow["{g_i}"', dotted, from=1-2, to=1-1]
+			\arrow[hook, from=2-1, to=1-1]
+			\arrow["{f_i}", from=2-1, to=2-2]
+			\arrow[hook, from=2-2, to=1-2]
+			\arrow[hook, from=3-1, to=2-1]
+			\arrow["f", from=3-1, to=3-2]
+			\arrow[hook, from=3-2, to=2-2]
+		\end{tikzcd}\]
+
+		By the same argument, there is $g_{i+1}:M_{i+1} \to M_{i+2}$ an elementary embedding extending $g_i$. Now consider the map $f_{i+1}:g_{i+1}(M_{i+1}) \to M_{i+1} \subseteq M_{i+2}$ given by $g_{i+1}(c) \mapsto c$ and extend it to $f_{i+2}:M_{i+2} \to M_{i+3}$. We go on like this and at limit stages we take $f_\lambda=\bigcup_{i<\lambda}f_i$ and $g_\lambda=\bigcup_{i<\lambda}g_i$. In the end we take $f_\kappa=\bigcup_{i<\kappa}f_i$ and $g_\lambda=\bigcup_{i<\kappa}g_i$. Then we have that $f_\kappa$ is an automorphism (its inverse is $g_\kappa$) by construction.
+	\end{proof}
+
+	\begin{corollary}{}
+		Let $A \subseteq M$, $a,b \in M^x$. Then $\tp(\sfrac{a}{A})=\tp(\sfrac{b}{A})$ if and only if there are $N \succeq^\text{cont} M$ and $\sigma \in \text{Aut}(\sfrac{N}{A})=\{\tau \in \text{Aut}(N) \, : \, \tau_{|A}=id_A\}$ such that $\sigma(a)=b$.
+	\end{corollary}
+
+	\begin{proof}
+		$\Leftarrow)$ is clear; for $\Rightarrow)$ consider an $|A|^+$-homogeneous elementary extension of $M$ and consider the map
+		$f:\left\{
+		\begin{array}{rcl}
+			a & \mapsto & b \\
+			c & \mapsto & c \, (c \in A)
+		\end{array}\right.$
+		which is partial elementary.
+	\end{proof}
+
+	\begin{exercise}{}
+		Let $M_i$ be $\Lang$-structures indexed by $i \in I$. Let $\mathcal{U}$ countably incomplete ultrafilter over $I$ (ie there is a countable chain $I_0 \supseteq I_1 \supseteq \cdots$ of sets in $\mathcal{U}$ such that $\bigcap_{k \in \mathbb{N}} I_k =\emptyset$) and suppose that $\Lang$ is countable (or more generally that $\mathfrak{d}_T(\Lang)=\aleph_0$, where $T$ is the thory of the ultraproduct of the $M_i$ modulo $\mathcal{U}$). Then the ultraproduct $\prod_\mathcal{U}M_i$ is $\aleph_1$-saturated.
+
+		In particular, if all the $M_i$ are separable, $I$ is countable and $CH$ holds, then the ultraproduct is saturated.
+	\end{exercise}
+
+
+
+	\section{Compact convex set}
+	\begin{flushleft}
+
+		\begin{definition}{} A (real) topological vector space is a real vector space together with a topology such that the vector space operations are continuous.
+			\begin{itemize}
+				\item
+				If $V$ is a vector space and $A\subseteq V$, the convex hull of $A$ is :\\
+				$co(A)=\{\sum_{i<n}\lambda_iv_i\mid n\in\mathbb{N}, v_i\in A,\lambda_i\geqslant0, \sum_{i<n}\lambda_i=1\}$
+				\item
+				A set $A\subseteq V$ is convexe if for all $v,w\in A$, $[v,w]\subseteq A$.\\
+				($[v,w]=\{\lambda v+(1-\lambda)w\mid\lambda\in[0,1]\}$.)
+			\end{itemize}
+		\end{definition}
+
+
+
+		\begin{remark}{}
+
+			\begin{itemize}
+				\item
+				For all $A\subseteq V$, $co(A)$ is convexe.
+				\item
+				If $A$ is convexe then $co(A)=A$.
+				\item
+				If $V$ is a topological vector space, then the closed convex hull of $A\subseteq V$, $\overline{co}(A)$ is the intersection of all closed convex sets containing $A$.
+				\item
+				for all $A\subseteq V$, $\overline{co}(A)=\overline{co(A)}$.
+			\end{itemize}
+		\end{remark}
+
+
+		\begin{definition}{} Let $C\subseteq V$ be a convex set of a vector space. A point $p\in C$ is an extreme point of $C$ if whenever $p=\lambda p_0+(1-\lambda)p_1$ with $p_0,p_1\in C$, $0<\lambda<1$, we have $p=p_0=p_1$.\\
+			More generally, a subset $F\subseteq C$ is a face of $C$ if it is convex and whenever $\lambda p_0+(1-\lambda)p_1\in F$ with $0<\lambda<1$, we have $p_0,p_1\in F$.
+		\end{definition}
+
+
+		\begin{remark}{} $p\in C$ is an extreme point if and only if $\{p\}$ is a face.\\
+			We note $\mathcal{E}(C)=\{p\in C\mid p\mbox{ is an extreme point of }C\}$ the set of extreme points of $C$.
+		\end{remark}
+
+
+		\begin{definition}{} (We consider the Real case.)\\
+			A locally convex space is a topological vector space $V$ that is Hausdorff and whose topology is the inital topology given by a family of seminorms $S$.
+		\end{definition}
+
+
+		\begin{remark}{} The condition that the space is Hausdorff is equivalent to saying that :
+			\[\{0\}=\bigcap_{s\in S}\{v\in V\mid s(v)=0\}\]
+			An equivalent definition of locally convex space  (more usually called locally convex topological vector space) is that $V$ is an Hausdorff topological vector space with a basis of neighborhood at $0$ consisting of balanced convex sets.\\
+			$B$ is a balanced convex set if for all $v\in B$ then $[-v,v]\subseteq B$.
+		\end{remark}
+
+
+		\begin{example}{}
+			\begin{enumerate}
+				\item Normed spaces with the topology of the norm.
+				\item Normed spaces with the weak topology.
+				\item $S=\{s_\phi\mid\phi\in V^*\}$, $s_\phi(v)=\vert\phi(v)\vert$ for all $v\in V$.
+				\item Dual spaces (of normed spaces) $V^*$ with the weak$^*$ topology.\\
+				$S=\{s_v\mid v\in V\}$, $s_v(\phi)=\vert\phi(v)\vert$ for all $\phi\in V^*$
+			\end{enumerate}
+		\end{example}
+
+
+
+		\begin{theorem}{Hahn-Banach}
+
+			Let $\phi_0:V_0\rightarrow R$ be a bounded linear functional in a linear subspace $V_0$ of a vector space $V$.\\
+			Then there exists $\phi\in V^*$ such that $\phi_0\subseteq\phi$ ($\phi\vert_{V_0}=\phi_0$) and  $\parallel\phi\parallel=\parallel\phi_0\parallel$.
+		\end{theorem}
+
+
+		\begin{corollary}{} $V$ a normed vector space, if $v\in V$, $v\neq0$ then there is $\phi\in V^*$ such that $\parallel\phi\parallel=1$ and $\phi(v)=\parallel v\parallel$.
+		\end{corollary}
+
+
+
+		\textbf{Proof} : Consider $\phi_0:Vect(v_0)\rightarrow\mathbb{R}$ and $\phi_0(\lambda v_0)=\lambda\parallel v_0\parallel,\forall\lambda\in\mathbb{R}$. Then extend $\phi_0$ with equal norm. $\square$
+
+
+		\begin{theorem}{Hahn-Banach seperation}
+			Let $V$ be a locally convex space and let $A,B\subseteq V$ be disjoint closed and convex subsets of $V$ with at least one of them compact.\\
+			Then $A$ and $B$ can be strictly separated, there are $\phi\in V^*$ and $r\in\mathbb{R}$ such that $\phi(a)<r,\forall a\in A$ and $\phi(b)>r,\forall b\in B$ .
+		\end{theorem}
+
+
+		\begin{definition}{} A compact convex set is a non empty compact convex subset $X$ of a locally convex space.\\
+			If $X$ is a compact convex set we denote by $\mathcal{A}(X)$ the space of continuous affine functions $\phi:X\rightarrow\mathbb{R}$ ($\forall x,y\in X,\forall\lambda\in[0,1], \phi(\lambda x+(1-\lambda)y)=\lambda\phi(x)+(1-\lambda)\phi(y)$).\\
+			Given $\phi\in \mathcal{A}(X)$ and $r\in\mathbb{R}$, we write $[\phi<r]:=\{x\in X\mid\phi(x)<r\}$, similarly for $[\phi>r]$, $[\phi\leqslant r]$, $[\phi\geqslant r]$ etc. These are open or closed "half spaces" of $X$.\\
+		\end{definition}
+
+
+		The Hahn-Banach seperation theorem give the following :
+
+
+		\begin{corollary} {} Let $X$ be a compact convex set, Let $A,B\subseteq X$ be disjoint closed convex subsets of $X$. Then there is $\phi\in \mathcal{A}(X)$ such that :\\
+			$\phi(x)\leqslant 0,\forall x\in A$ and $\phi(y)\geqslant 1,\forall y\in B$.\\
+			Moreover, if $D\subseteq \mathcal{A}(X)$ is dense (in the sup norm of $\mathcal{A}(X)$) then we may choose $\phi\in D$.
+		\end{corollary}
+
+
+		\begin{theorem}{Krein-Milman}
+
+
+			Let $X$ be a compact convex set. Then $\mathcal{E}(X)\neq\emptyset$.\\
+			Moreover, $\overline{co}(\mathcal{E}(X))=X$.
+		\end{theorem}
+
+
+
+		\textbf{Proof} : Consider the poset $P$ of closed faces of $X$ ordered by inclusion. This poset is non empty because there is at least one element ($X$). $P$ satisfies the hypothesis of zorn lemma : If $(F_i)_{i\in I}$ is a chain of closed faces then $\bigcap_{i\in I}F_i$ is a closed face smaller than each $F_i$.\\
+		So there is a minimal closed face $F$. If $F$ is a singleton we are done.\\
+		Otherwise, there are $x,y\in F, x\neq y$. By the Hahn-Banach separation theorem, there is $\phi\in A(X)$ such that $\phi(x)\leqslant0$ and $\phi(y)\geqslant1$. Take $m=\mbox{min }\phi$.\\
+		Then $F':=\{z\in F\mid\phi(z)=m\}$ is a non empty (because $F$ is compact) proper ($y\notin F$) closed subface smaller than $F$ wich is absurd.\\
+		$F'$ is a closed subface because if $\lambda z_0+(1-\lambda)z_1\in F',\lambda\in]0,1[$ and $z_0,z_1\in F$ then $\phi(\lambda z_0+(1-\lambda)z_1)=m$. $\lambda\phi(z_0)\geqslant\lambda m$, $(1-\lambda)\phi(z_1)\geqslant(1-\lambda)m$, so $z_0,z_1\in F'$.\newline
+
+		For the moreover part, suppose there is $x_0\in X\setminus\overline{co}(E(X))$ ($\{x_0\}$ compact convex). By Hahn-Banach there is $\phi\in \mathcal{A}(X)$ such that $\phi(x_0)\leqslant0$ and $\phi(y)\geqslant1,\forall y\in\overline{co}(E(X))$. But $\phi$ attains it's minimum at an extreme point, contradiction. $\square$
+
+
+
+
+
+
+
+
+		\begin{lemma}{} Let $X,Y$ be compact convex sets and $\pi:X\rightarrow Y$ be a continuous affine surjection, then :
+			\begin{enumerate}
+				\item If $F\subseteq Y$ is a face of $Y$, then $\pi^{-1}(F)$ is a face of $X$.
+				\item If $y\in Y$ is an extreme point, then $\mathcal{E}(\pi^{-1}(y))\subseteq \mathcal{E}(X)$.
+				\item When $Y\subseteq\mathbb{R}$, then the function $\pi:X\rightarrow Y\subseteq\mathbb{R}$ attains it's maximum and minimum at extreme points of $X$.
+			\end{enumerate}
+		\end{lemma}
+
+
+
+		\textbf{Proof} :
+		\begin{enumerate}
+			\item If $\lambda x_0+(1-\lambda)x_1\in\pi^{-1}(F),\lambda\in]0,1[$ with $x_0,x_1\in X$, then $\lambda \pi(x_0)+(1-\lambda)\pi(x_1)=\pi(\lambda x_0+(1-\lambda)x_1)\in F$. So $\pi(x_0),\pi(x_1)\in F$ because $F$ is a face, hence $x_0,x_1\in\pi^{-1}(F)$.
+			\item If $y\in \mathcal{E}(Y)$, then $\pi^{-1}(y)$ is a face by 1. Notice that a face of a face is a face.\\
+			In particular an extreme point of a face is an extreme point. Therefore, $\mathcal{E}(\pi^{-1}(y))\subseteq \mathcal{E}(X)$.
+			\item $\pi:X\rightarrow Y=[a,b]\subseteq\mathbb{R}$. $a$ is an extrem point of $Y$. By 1. $\pi^{-1}(a)$ is a face and by Krein-Milman $\mathcal{E}(\pi^{-1}(a))\neq\emptyset$. Same things for $b$. $\square$
+		\end{enumerate}
+
+
+
+
+		\begin{theorem}{Milman}
+			Let $X$ be a compact convex set. Let $A\subseteq X$ be a subset such that $X=\overline{co}(A)$. Then $\mathcal{E}(X)\subseteq\overline{A}$.
+		\end{theorem}
+
+	\end{flushleft}
+
+
+	\section{Kadison duality}
+	\begin{flushleft}
+
+		\begin{definition}{} Let $A$ be an order unit space. A linear map $T:A\rightarrow A'$ into another unit space $A'$ is unital if $T(1_A)=1_{A'}$. It is positive $T(a)\geqslant0,\forall a\geqslant0$ (equivalently $T$ is order preserving).\\
+			So an unital, positive linear map is precisely a morphism of order unit spaces. A positive unital linear map $p:A\rightarrow\mathbb{R}$ is called a state. The collection of all states of $A$ is denoted by $S(A)$. It is a subset of $A^*$.
+		\end{definition}
+
+		\begin{remark}{} A state has norm 1. $\parallel p\parallel=\mbox{sup}_{\parallel a\parallel=1}\vert p(a)\vert=1$ because $p(1)=1$ (so $\parallel p\parallel\geqslant1$) as $a\leqslant\parallel a\parallel\cdot1$ and $p$ is order preserving and linear\\
+			$p(a)\leqslant\parallel a\parallel p(1)=\parallel a\parallel$.\newline
+
+
+
+			Therefore, $S(A)$ is contained in the "sphere" of $A^*$. And it is closed in the weak$^*$ topology. Hence $S(A)$ is a compact subset of $(A^*,w^*)$ ($w^*$ is the weak$^*$ topology).\\
+			Moreover, $S(A)$ is convex. If $p=\lambda p_0+(1-\lambda)p_1,\lambda\in]0,1[$ and $p_0,p_1\in S(A)$ then :
+			\begin{itemize}
+				\item $p$ is linear.
+				\item $p(1_A)=\lambda p_0(1_A)+(1-\lambda)p_1(1_A)=1$.
+				\item $p$ is positive : $\lambda\geqslant0,1-\lambda\geqslant0$ and $p_0,p_1$ are positive.
+			\end{itemize}
+			So $S(A)$ is a compact convex set.\newline
+
+			Conversly, Given a compact convex set $X$, the vector space $\mathcal{A}(X)$ of real-valued affine continuous functions on $X$ form an order unit space with it's natural unit and order.
+
+		\end{remark}
+
+
+		\begin{remark}{} $\mathcal{A}(X)\subseteq C(X)$ is an order unit subspace.\\
+			Moreover :
+			\begin{itemize}
+				\item For every $A,B$ order unit vector space and for every morphism $\phi:A\rightarrow B$ we have a continuous and affine function $\begin{array}{lrcl}
+					\phi_* : S(B)  \longrightarrow  S(A)\\
+					\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }p  \longmapsto  p\circ\phi \end{array}$.
+				\item For every $X,Y$ compact convex sets and for every continuous affine function $f:X\rightarrow Y$ we have a morphism $\begin{array}{lrcl} f_*:\mathcal{A}(Y)\longrightarrow \mathcal{A}(X)\\
+					\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }h\longmapsto  h\circ f\end{array}$.
+
+			\end{itemize}
+		\end{remark}
+
+
+		\begin{theorem}{Kadison duality}
+			$A$ is a complete order unit space and $X$ is a compact convex set.\\
+			The contravariant functors $\begin{array}{lrcl} A\longmapsto S(A)\\
+				\mbox{ }\phi\longmapsto  \phi_*\end{array}$ and $\begin{array}{lrcl} X\longmapsto \mathcal{A}(X)\\
+				\mbox{}f\longmapsto  f_*\end{array}$ define a duality between the category of complete order unit spaces and the category of compact convex sets.
+		\end{theorem}
+
+		\begin{lemma}{} \label{161}
+			Let $A$ be an order unite space :
+			\begin{enumerate}
+				\item The positive cone $A^+=\{a\in A\mid a\geqslant0\}$ is closed(in $\parallel\mbox{ } \parallel$) and convex.
+				\item For every $a\in A$, $a\in A^+$ if and only if $p(a)\geqslant0,\forall p\in S(A)$.
+				\item For every $a\in A$, $\parallel a\parallel=\mbox{sup}_{p\in S(A)}\vert p(a)\vert$
+			\end{enumerate}
+		\end{lemma}
+
+
+
+		\textbf{Proof} :
+		\begin{enumerate}
+			\item If $a\notin A^+$, then $\{n(-a)\mid n\in\mathbb{N}\}$ is not bounded from above (otherwise, by archimedeanity $-a\leqslant0$ so $a\in A^+$).\\
+			So there is $n\in\mathbb{N}$ such that $-na\nless 1$ therefore $\lambda=\mbox{inf}\{\lambda'\in\mathbb{R}\mid -\lambda'<a\}>0$. But then for all $b\in A$ if $\parallel a-b\parallel<\dfrac{1}{2}\lambda$ then $b\notin A^+$ (otherwise $a>b-\dfrac{1}{2}\lambda\geqslant-\dfrac{1}{2}\lambda$). Hence $A\setminus A^+$ is open so $A^+$ is closed.
+			\item If $a\in A^+$, $p\in S(A)$, then $p(a)\geqslant0$ because states are positive by definition. if $a\notin A^+$, then by 1. and Hahn-Banach separation theorem, there are $\phi\in A^*$ and $r\in\mathbb{R}$ such that $\phi(a)<r$ and $\phi(b)>r,\forall b\in A^+$. As $0\in A^+$, $r<0$.\\
+			We claim that $\phi$ is postive, otherwise there is $b\in A^+$ such that $\phi(b)<0$ wich implies that for every $n>0$, $\phi(nb)=n\phi(b)<0$ and $n\phi(b)>r$ wich is absurd.\\
+			$\phi(1)>0$ because  $-\parallel a\parallel\cdot1\leqslant a\Rightarrow\phi(-\parallel a\parallel\cdot1)\leqslant\phi(a)$ ($-\parallel a\parallel\phi(1)\leqslant\phi(a)<r<0$).\\
+			Take $p\in S(A)$ given by $p(c)=\dfrac{\phi(c)}{\phi(1)},\forall c\in A$ then $p(a)<0$ as desired.
+			\item $\vert p(a)\vert\leqslant\parallel p\parallel\cdot\parallel a\parallel=\parallel a\parallel$ so sup$_{p\in S(A)}\vert p(a)\vert\leqslant\parallel a\parallel$.\\
+			For the converse, we assume that $\parallel a\parallel=\mbox{inf}\{\lambda\in\mathbb{R}\mid a\leqslant\lambda\cdot1\}$(otherwise consider $-a$). Then for any $\varepsilon>0$, $(\parallel a\parallel-\varepsilon)1-a\notin A^+$. By 2., there is $p\in S(A)$ such that $p((\parallel a\parallel-\varepsilon)1-a)<0$, i.e. $\parallel a\parallel-\varepsilon<p(a)$ and we are done. $\square$
+		\end{enumerate}
+
+		Given a compact Hausdorff set $X$, we denote by $\mathcal{M}_1(X)=S(C(X))$. The state space of the order unit space of real-valued continuous funtion on $X$. It's elements are called radeon probability measures on $X$.
+
+		\begin{theorem}{Riesz-Markov-Kakutani representation theorem}
+			Let $X$ be a compact Hausdorff space. Then for every positive $\phi\in C(X)^*$ there is an unique regular real (finite) measure $\mu_\phi$ on $X$ such that :\\
+			$\phi(f)=\mu_\phi(f):=\int_Xfd\mu_\phi,\forall f\in C(X)$.\\
+			$\mu$ is regular means that for every $A\in B(X)$($B(X)$ set of borelian part of $X$) $\mu(A)=\mbox{sup}\{\mu(K)\mid K\subseteq A\mbox{ compact}\}=\mbox{inf}\{\mu(U)\mid A\subseteq U\mbox{ open}\}$.\\
+			In particular, $\phi\in \mathcal{M}_1(X)$ if and only if $\mu_\phi$ is a probabity measure.\\
+			There is a version for arbitrary $\phi\in C(X)^*$ in wich case $\mu_\phi$ will be a signed measure.\\
+			A finite signed measure is a $\sigma$-additive function $\mu:B(X)\rightarrow\mathbb{R}$.
+		\end{theorem}
+
+
+		\begin{theorem}{Hahn decomposition}
+			Every finite signed measure $\mu$ can be written (uniquely) as $\mu=\mu^+-\mu^-$ where $\mu^+,\mu^-$ are postives/ordinary finite measures.
+		\end{theorem}
+
+		\begin{corollary}{} Corollary of Hahn decompostion + signed Riesz representation :\\
+			Every $\phi\in C(X)^*$ can be written as $\phi=\phi^+-\phi^-$ with $\phi^+,\phi^-$ positive linear functions and so also as $\phi=\lambda_0\mu_0-\lambda_1\mu_1$ with $\lambda_0,\lambda_1\geqslant0$ and $\mu_0,\mu_1\in \mathcal{M}_1(X)$.
+		\end{corollary}
+
+		\begin{remark}{} The compact convex set $\mathcal{M}_1(X)$ has some remarkable properties :\\
+			\begin{itemize}
+				\item The set $\mathcal{E}(\mathcal{M}_1(X))$ of it's extrem points is closed. In fact, the extremes points of $\mathcal{M}_1(X)$ are the dirac measure $\delta_x$ for $x\in X$(exercise).\\
+				Indeed, let $x\in X$ and consider $p_0,p_1\in\mathcal{M}_1(X)$ such that $\delta_x=\lambda p_0+(1-\lambda)p_1$ for some $0<\lambda<1$. Then $1=\delta_x(\{x\})=\lambda p_0(\{x\})+(1-\lambda)p_1(\{x\})$ so $p_0(\{x\})=p_1(\{x\})=1\Rightarrow p_0=p_1=\delta_x$. Hence $\delta_x\in\mathcal{E}(\mathcal{M}_1(X))$.\newline
+
+				Conversly, take $p\in\mathcal{M}_1(X)$ wich is not a dirac. It is enough to show that there is $A\in B(X)$ such that $p(A)\in]0,1[$ because we have $\lambda=p(A)$, $p_0(B)=\dfrac{p(B\cap A)}{p(A)}$ and $p_1(B)=\dfrac{p(B\cap (X\setminus A))}{1-p(A)}$ for every $B\in B(X)$. Then we have $p=\lambda p_0+(1-\lambda)p_1$ and $p_0\neq p$ so $p$ is not an extrem point.\\
+				By contradiction suppose that for all $A\in B(X)$, $p(A)\in\{0,1\}$. By hypothesis $p$ is not a dirac so $\forall x\in X$, $p(\{x\})=0$. Since $p$ is borel regular $p(\{x\})=\mbox{inf}\{p(U)\mid U\mbox{ open and }x\in U\}$ so there is an open neighborhood $O_x$ of $x$ such that $p(O_x)=0$ (because $p$ take values $0$ or $1$.)\\
+				$X=\bigcup_{x\in X}O_x$ since $X$ is compact there is $x_1,\cdots,x_n$ such that $X=\bigcup_{i=1}^nO_{x_i}$. Then we have $1=p(X)\leqslant\sum_{i=1}^np(O_{x_i})=0$ Absurd.
+
+
+				\item The map $\begin{array}{lrcl} X\longrightarrow \mathcal{E}(\mathcal{M}_1(X))\\
+					\mbox{ }x\longmapsto\delta_x\end{array}$ is an homeomorphism. In particular, $\mathcal{M}_1(X)=\overline{co}(X)$.
+				\item $\mathcal{M}_1(X)$ is a Choquet simplex, i.e. every point of a convex set can be "represented" by an unique "boundary" measure.
+			\end{itemize}
+		\end{remark}
+
+		\begin{proposition}{} Let $X$ be a compact convex set. Then for every $\mu\in \mathcal{M}_1(X)$ there exists an unique point $R(\mu)\in X$ called the barycenter of $\mu$ with the property that $\int_Xf\mu=f(R(\mu)),\forall f\in \mathcal{A}(X)$.\\
+			The map $\begin{array}{lrcl} R:\mathcal{M}_1(X)\longrightarrow X\\
+				\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mu\longmapsto R(\mu)\end{array}$ is continuous and affine. (It is the dual of the inclusion $\mathcal{A}(X)\subseteq C(X)$).
+		\end{proposition}
+
+
+		\textbf{Proof} : On $co(X)$ define $R(\sum_{i<n}\lambda_i\delta_{x_i})=\sum_{i<n}\lambda_ix_i$. Then show tha.t this can be extended by continuity (exercice)(use Hahn-Banach). $\square$
+
+
+
+		\begin{proposition}{} \label{167}
+			Let $X$ be a compact convex set.\\
+			For each $x\in X$ let $\hat{x}\in \mathcal{A}(X)^*$ be the dual evaluation map $\hat{x}(f)=f(x)$. Then for every $\phi\in \mathcal{A}(X)^*$ there exists $\lambda_0,\lambda_1\geqslant0$ and $x_0,x_1\in X$ such that $\phi=\lambda_0\hat{x}_0-\lambda_1\hat{x}_1$.
+		\end{proposition}
+
+
+		\textbf{Proof} : By Hahn-Banach, $\phi$ may be extended to $\tilde{\phi}\in C(X)^*$. By Riesz + Hahn, $\phi=\lambda_0\mu_0-\lambda_1\mu_1$ for some $\mu_0,\mu_1\in M_1(X)$ and $\lambda_0,\lambda_1\geqslant0$. Let $x_0=R(\mu_0), x_1=R(\mu_1)$. Then for $f\in \mathcal{A}(X)$, $\phi(f)=\tilde{\phi}(f)=\lambda_0\mu_0(f)-\lambda_1\mu_1(f)=\lambda_0f(x_0)-\lambda_1f(x_1)=(\lambda_0\hat{x}_0-\lambda_1\hat{x}_1)(f)$. $\square$
+
+
+		\begin{theorem}{Stone-Weierstrass, order unit space version}
+			Let $X$ be a compact convex set. let $L\subseteq \mathcal{A}(X)$ be an order unit subspace separating points of $X$. Then $L$ is dense in $\mathcal{A}(X)$.
+		\end{theorem}
+
+
+		\textbf{Proof} : We may assume $L$ is closed. If there is $f\in \mathcal{A}(X)\setminus L$, by Hahn-Banach there is $\phi\in \mathcal{A}(X)^*$ such that $\phi(l)=0,\forall l\in L$ and $\phi(f)>0$. By the proposition $\ref{167}$, $\phi=\lambda_0\hat{x}_0-\lambda_1\hat{x}_1$, as $1\in L$, $\lambda_0=\lambda_1=\lambda$.\\
+		As $\phi(f)>0$, $\lambda\neq 0$.\\
+		As $L$ separates points, there is $l\in L$ such that $l(x_0)\neq l(x_1)$. But $0=\phi(l)=\lambda l(x_0)-\lambda l(x_1)$ contradiction. $\square$
+
+
+		\begin{lemma}{} \label{lemmacompact}
+			Let $X$ be a compact convex set. Then for every $p\in \mathcal{E}(X)$ the sets of the form $\llbracket\varphi>0\rrbracket=\{x\in X\mid\phi(x)>0\}$ for $\varphi\in \mathcal{A}(X)$ with $var\phi(p)>0$ form a basis of neighborhood of $p$.
+		\end{lemma}
+
+
+		\textbf{Proof} : Let $U$ be an open neighborhood of $p$. Let $C=\overline{co}(X\setminus U)$. If $p\in C$ then $p\in \mathcal{E}(C)$(because $p\in \mathcal{E}(X)$) Milman theorem say that : If $\overline{co}(K)=X$ with $K\subseteq X$ then $\mathcal{E}(X)\subseteq\overline{K}$.\\
+		So $\mathcal{E}(C)\subseteq\overline{X\setminus U}=X\setminus U$, but $p\notin X\setminus U$. So $p\in C$. By Hahn-Banach there is $\phi\in A(X)$ such that $\phi(p)>0$ and $\phi(c)\leqslant0,\forall c\in C$, so $\llbracket\varphi>0\rrbracket\subseteq U$.
+
+
+		\begin{lemma}{}\label{170}
+			Let $X,Y$ be compact convex sets. Let $\pi:X\rightarrow Y$ be continuous and affine. Then $\pi$ is surjective if and only if $\im(\pi)$ intersect every non-empty half space $\llbracket\varphi>0\rrbracket$ ($\phi\in \mathcal{A}(Y)$).
+		\end{lemma}
+
+
+		\textbf{Proof} : By the lemma $\ref{lemmacompact}$, if $\im(\pi)\cap \llbracket\varphi>0\rrbracket\neq\emptyset,\forall\phi\in \mathcal{A}(Y)$ such that $\llbracket\varphi>0\rrbracket\neq\emptyset$. Then $Im(\pi)$ is dense in $\mathcal{E}(Y)$.  But it is closed, so $\mathcal{E}(Y)\subseteq \im(\pi)$. Since $\im(\pi)$ is convex and compact ($\pi$ is affine and continuous), by Krein-Milman, $\im(\pi)=Y$. ($Y=\overline{co}(\mathcal{E}(Y))\subseteq\overline{co}(\im(\pi))=\im(\pi)$). $\square$\\
+
+
+
+
+		\par\leavevmode\par
+		\textbf{Proof of Kadison duality} :\medbreak
+		$A$ is a complete order unit space and $X$ is a compact convex set.\\
+		Let $\begin{array}{lrcl}hat:A\longrightarrow \mathcal{A}(S(A))\\
+			\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }a\longmapsto\hat{a}:p\mapsto p(a)\end{array}$ then $hat$ is injective and in fact isometric (where $\mathcal{A}(\_)$ carries the sup norm $\parallel f\parallel=\mbox{sup}_{p\in S(A)}\vert f(p)\vert$).\\
+		$hat$ is surjective by stone weierstrass for order unit space + completeness of $A$ + the fact that hat is isometric.\\
+		$hat^{-1}$ is order preserving by the lemma $\ref{161}$ that say that $a\geqslant0$ if and only if $p(a)\geqslant0,\forall p\in S(A)$.\\
+		\par\leavevmode\par
+		\par\leavevmode\par
+		In the other direction $\begin{array}{lrcl}\pi:X\longrightarrow S(\mathcal{A}(X))\\
+			\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }p\longmapsto\pi(p):\varphi\mapsto\varphi(p)\end{array}$ is affine and continuous.\\
+		$\pi$ is injective thanks to Hahn-Banach.\\
+		$\pi$ is surjective by the lemma $\ref{170}$. We have to see that $\im(\pi)\cap\llbracket\varphi>0\rrbracket\neq\emptyset$ whenever $\llbracket\varphi>0\rrbracket\neq\emptyset$ for $\varphi\in \mathcal{A}(S(\mathcal{A}(X)))=\mathcal{A}(X)$\\
+		(we have $\mathcal{A}(S(\mathcal{A}(X)))=\mathcal{A}(X)$ thanks to the $hat$ function).\\
+		\par\leavevmode\par
+		If $\im(\pi)\cap\llbracket\varphi>0\rrbracket=\emptyset$ then for all $x\in X$, $\varphi(\pi(x))\leqslant0$ by duality with the $hat$ function we have that $\phi(\pi(x))=\pi(x)(\varphi)=\varphi(x)$ then for all $x\in X$, $\varphi(x)\leqslant0$ so $\llbracket\varphi>0\rrbracket=\emptyset$. $\square$
+
+	\end{flushleft}
+
+	\section{Type spaces in Affine Logic}
+	\begin{flushleft}
+
+
+		Let $\mathcal{L}$ be a metric language. For every tuples of variables $x$, the space $\mathcal{L}_x^{\text{aff}}/_\equiv$ is an order unit space. $S_x^{\text{aff}}(\mathcal{L}):=S(\mathcal{L}_x^{\text{aff}}/_\equiv)$.\\
+		More generally, if $T$ is an affine $\mathcal{L}$-theory and for all $\phi,\psi\in\mathcal{L}_x^{\text{aff}}$ we define $\phi\leqslant_T\psi$ if $T\models\phi\leqslant\psi$ ; and $\phi\equiv_T\psi$ if $\phi\leqslant_T\psi$ and $\psi\leqslant_T\phi$.\\
+		Then $\mathcal{L}_x^{\text{aff}}/_{\equiv_T}$ is an order unit space.
+
+		We define $S_x^{\text{aff}}(T):=S(\mathcal{L}_x^{\text{aff}}/_{\equiv_T})$. Let $T_0,T_1$ affine $\mathcal{L}$-theory. If $T_0\subseteq T_1$, then we have an epimorphism of order unit spaces $\mathcal{L}_x^{\text{aff}}/_{\equiv_{T_0}}\twoheadrightarrow\mathcal{L}_x^{\text{aff}}/_{\equiv_{T_1}}$ and then an embedding $S_x^{\text{aff}}(T_1)\subseteq S_x^{\text{aff}}(T_0)$.\\
+		\par\leavevmode\par
+		If $\overline{\mathcal{L}_x^{\text{aff}}(T)}$ denote the set of affine definable predicates in models of $T$, then we may identify $\overline{\mathcal{L}_x^{\text{aff}}(T)}\cong A(S_x^{\text{aff}}(T))$.\\
+		\par\leavevmode\par
+		If $M\models T$, $a\in M^x$, then $tp^{\text{aff}}(a)\in S_x^{\text{aff}}(T)$ is the state given by $[\phi]_{\equiv_T}\mapsto\phi^M(a)$.\\
+		$p\in S_x^{\text{aff}}(T)$ is realized in $M$ if there is $a\in M^x$ such that $p=tp^{\text{aff}}(a)$.
+
+
+		\begin{lemma}{} Every $p\in S_x^{\text{aff}}(T)$ is realized in some model of $T$.
+		\end{lemma}
+
+
+		\textbf{Proof} : By the compactness theorem for affine logic. $\square$
+
+
+		\subsection{Types with parameters :}
+		Let $M$ a $\mathcal{L}$-structure and $A\subseteq M$ subset of $M$.
+		$S_x^{\text{aff}}(A)=S_x^{\text{aff}}(D_A^{\text{aff}})$.
+
+		\begin{lemma}{} Every $p\in S_x^{\text{aff}}(A)$ is realized in an affine extension $N\succcurlyeq^{\text{aff}}M$.\\
+		\end{lemma}
+
+
+		\textbf{Notation} : $\mathcal{E}_x(T):=\mathcal{E}(S_x^{\text{aff}}(T))$ and $\mathcal{E}_x(A):=\mathcal{E}(S_x^{\text{aff}}(A))$.
+
+		\begin{lemma}{} $A\subseteq M$ :\\
+			$S_x^{\text{aff}}(A)=\overline{co}(\{tp^{\text{aff}}(a)\mid a\in M^x\})$ and $\mathcal{E}_x(A)\subseteq\overline{\{tp^{\text{aff}}(a)\mid a\in M^x\}}$.\\
+		\end{lemma}
+
+		\textbf{Proof :} If $p\in\mathcal{E}_x(A)$ to show that $p\in\overline{\{tp^{\text{aff}}(a)\mid a\in M^x\}}$ it is enough to see that for every $p\in\llbracket\varphi>0\rrbracket$, $\phi\in\mathcal{L}_x^{\text{aff}}$ there is $a\in M^x$ such that $tp^{\text{aff}}(a)\in\llbracket\varphi>0\rrbracket$, i.e. $\phi(a)>0$.\\
+		But if $b\models p$ with $b\in N^x$ and $N\succcurlyeq^{\text{aff}}M$ then $N\models\phi(b)>0$. So $M\models\mbox{sup}_x\phi(x)>0$ and then take $a\in M^x$ a witness of this.\\
+
+		The rest is Krein-Milman theorem.
+
+
+		\subsection{Variable restriction maps :}
+		\begin{lemma}{} Let $T$ be an affine theory. Let $x,y$ be tuples of variables. Then the variables restriction map $\pi:S_{xy}^{\text{aff}}(T)\rightarrow S_x^{\text{aff}}(T)$ has the convex lifting property, i.e. :\\
+			For all $q\in S_{xy}^{\text{aff}}(T)$ if $\pi(q)=\lambda p_0+(1-\lambda)p_1$ with $p_0,p_1\in S_x^{\text{aff}}(T)$ and $\lambda\in[0,1]$, then $\exists q_0,q_1\in S_{xy}^{\text{aff}}(T)$ such that $\pi(q_0)=p_0,\pi(q_1)=p_1$ and $q=\lambda q_0+(1-\lambda)q_1$.\\
+			\par\leavevmode\par
+			More generally, if $\mu\in \mathcal{M}_1(S_x^{\text{aff}}(T))$ such that $\pi(q)=R(\mu)$, then there is $\nu\in \mathcal{M}_1(S_{xy}^{\text{aff}}(T))$ such that $q=R(\nu)$ and $\pi_*\nu=\mu$.\\
+			($\pi_*\nu$ is the pushforward of $\nu$ by $\pi$, i.e. $\pi_*\nu(B)=\nu(\pi^{-1}(B))$ for every $B\subseteq S_x^{\text{aff}}(T)$ borelian part.)\\
+		\end{lemma}
+
+
+		\par\leavevmode\par
+		\textbf{Proof of the more general statement} :\\
+		Let $C_0=\{\nu\in\mathcal{M}_1(S_{xy}^{\text{aff}}(T))\mid\pi_*\nu=\mu\}\neq\emptyset$ because $\pi$ is surjective. Let $C_1=\{R(\nu)\mid\nu\in C_0\}$.\\
+		We want to prove that $q\in C_1$. Note that $C_0$ and $C_1$ are compact convex subsets. So if $q\notin C_1$ by Hahn-Banach seperation theorem there is a formula $\varphi\in\mathcal{L}_{xy}^{\text{aff}}$ such that $q(\varphi)<0$ and $q'(\varphi)\geqslant0,\forall q'\in C_1$.\\
+		\par\leavevmode\par
+		Take $\psi(x)=\mbox{inf}_y\varphi(x,y)$. Note that $\pi(q)(\psi)\leqslant q'(\varphi)$.\\
+		Let $C_2=\{q'\in S_{x,y}^{\text{aff}}(T)\mid\underbrace{\pi(q')(\psi)}_{q'(\psi)}=q'(\varphi)\}$, $C_2$ is compact and convexe because $\psi$ and $\varphi$ are affine. Notice that $\pi(C_2)=S_x^{\text{aff}}(T)$.\\
+		In particular, $\pi_*(\mathcal{M}_1(C_2))=\mathcal{M}_1(S_x^{\text{aff}}(T))$. So there is $\nu\in\mathcal{M}_1(C_2)$ such that $\pi_*\nu=\mu$. Note that $\nu\in C_0$, so $R(\nu)\in C_1\cap C_2$.
+		\par\leavevmode\par
+		Now we show that $R(\pi_*\nu)=\pi(R(\nu))$\\
+		First we show that if we have $X,Y$ compact convex sets and a continuous, affine, surjective map $\pi:X\rightarrow Y$ then for all $\mu\in\mathcal{M}_1(X)$ we have :\\
+		$\int_X f\circ\pi d\mu=\int_Y fd\pi_*\mu, \forall f\in C(Y)$.\\
+		It is enough to show that for every $A\in B(Y)$  $\int_X\mathbb{1}_A\circ\pi d\mu=\int_Y\mathbb{1}_A d\pi_*\mu$.\\
+		$\int_Y\mathbb{1}_Ad\pi_*\mu=\pi_*\mu(A)=\mu(\pi^{-1}(A))=\int_X\mathbb{1}_{\pi^{-1}(A)}d\mu=\int_X\mathbb{1}_A\circ\pi d\mu$.\\
+
+		\par\leavevmode\par
+		So for all $f\in\mathcal{A}(S_{x}^{\text{aff}}(T))\subseteq C(S_{x}^{\text{aff}}(T))$ we have :\\
+		$f(R(\pi_*\nu))=\int fd\pi_*\nu=\int f\circ\pi d\nu=_{i)}(f\circ\pi)(R(\nu))=f(\pi(R(\nu)))$.\\
+		($i)$ this equality holds because $\pi$ is affine an continuous so $f\circ\pi$ is affine and continuous)\\
+		Since $\pi(R(\nu))$ and $R(\pi_*\nu)$ can't be separated by a continous affine function we have that $\pi(R(\nu))=R(\pi_*\nu)$
+
+
+		\par\leavevmode\par
+
+		Therefore, $\pi(q)=R(\mu)=R(\pi_*\nu)=\pi(R(v))$ but then :\\
+		$q(\phi)<0\leqslant \underbrace{R(\nu)}_{\in C_1}(\phi)=\pi(R(\nu))(\psi)=R(\nu)(\psi)=\pi(q)(\psi)\leqslant q(\phi)$ contradiction.
+
+
+		\par\leavevmode\par
+		Now if $\pi(q)=\lambda p_0+(1-\lambda)p_1$ with $p_0\neq p_1$, we can consider the measure $\mu=\lambda\delta_{p_0}+(1-\lambda)\delta_{p_1}$. Then $R(\mu)=\lambda\underbrace{R(\delta_{p_0})}_{p_0}+(1-\lambda)\underbrace{R(\delta_{p_1})}_{p_1}=\pi(q)$. By what we proved, there is $\nu\in\mathcal{M}_1(S_{xy}^{\text{aff}}(T))$ such that $\pi_*(\nu)=\mu$ and $R(\nu)=q$.\\
+		Let $A_0=\pi^{-1}(p_0), A_1=\pi^{-1}(p_1)\subseteq S_{xy}^{\text{aff}}(T)$. Then $\nu(A_0)=\mu(\{p_0\})=\lambda$, $\nu(A_1)=1-\lambda$.\\
+		Let $\nu_0$ be the conditionnal measure induced by $\nu$ on $A_0$ :\\
+		$\nu_0(B)=\frac{\nu(A_0\cap B)}{\nu(A_0)}=\dfrac{\nu(A_0\cap B)}{\lambda},\forall B\subseteq S_{xy}^{\text{aff}}(T)$ borelian parts.\\
+		Similarly for $\nu_1$ : $\forall B\subseteq S_{xy}^{\text{aff}}(T)$ borelian parts $\nu_1(B)=\dfrac{\nu(A_1\cap B)}{1-\lambda}$.\\
+		$\nu_0,\nu_1\in\mathcal{M}_1(S_{xy}^{\text{aff}}(T))$, Observe that $\nu=\lambda\nu_0+(1-\lambda)\nu_1$.\\
+		Let $q_0=R(\nu_0),q_1=R(\nu_1)$, then $q=R(\nu)=\lambda R(\nu_0)+(1-\lambda)R(\nu_1)=\lambda q_0+(1-\lambda)q_1$ and $\pi(q_i)=R(\pi_*\nu_i)=R(\delta_{p_i})=p_i$ for $i\in\{0,1\}$. $\square$
+
+		\par\leavevmode\par
+
+		\begin{corollary}{}\label{corollaryAff}
+			$\pi(\mathcal{E}_{xy}(T))=\mathcal{E}_x(T)$.
+		\end{corollary}
+
+
+		\textbf{Proof} : $\mathcal{E}_x(T)\subseteq \pi(\mathcal{E}_{xy}(T))$ is always true (i.e. for any affine continuous surjection between compact convex sets). Because if $p\in\mathcal{E}_x(T)$ then $\pi^{-1}(p)$ is a closed face of $S_{xy}^{\text{aff}}(T)$. By Krein-Milman, there is $q\in\mathcal{E}(\pi^{-1}(p))\subseteq\mathcal{E}(S_{xy}^{\text{aff}}(T))=\mathcal{E}_{xy}(T)$. So $\pi(q)=p$.\\
+		On the other hand, by the previous result, if $\pi(q)\notin\mathcal{E}_x(T)$ then $q\notin\mathcal{E}_{xy}(T)$. So $\pi(\mathcal{E}_{xy}(T))\subseteq\mathcal{E}_x(T)$. $\square$\\
+
+		\begin{proposition}{} \label{prop_iff_affine_types}
+			Let $T$ be an affine theory, $M$ a model of $T$, $a\in M^x, b\in M^y$. Then  $tp^{\text{aff}}(ab)\in\mathcal{E}_{xy}(T)$ if and only if $tp^{\text{aff}}(a)\in\mathcal{E}_x(T)$ and $tp^{\text{aff}}(b/a)\in\mathcal{E}_y(a)$.
+		\end{proposition}
+
+
+
+		\textbf{Proof} : If $tp^{\text{aff}}(ab)\in\mathcal{E}_{xy}(T)$ then by corollary $\ref{corollaryAff}$, $tp^{\text{aff}}(a)=\pi(tp^{\text{aff}}(ab))$. Also we may identify $S_y^{\text{aff}}(a)\cong\pi^{-1}(tp^{\text{aff}}(a))\subseteq S_{xy}^{\text{aff}}(T)$. This identification can be made with $f:S_y^{\text{aff}}(a)\rightarrow\pi^{-1}(tp^{\text{aff}}(a))$ where $\begin{array}{lrcl}f(p):\mathcal{L}_{xy}\longrightarrow\mathbb{R}\\
+			\mbox{ }\mbox{ }\mbox{ }\mbox{ }\mbox{ }\varphi(x,y)\longmapsto\varphi(a,y)^p\end{array}$ for all $p\in S_y^{\text{aff}}(a)$.\\
+
+		\par\leavevmode\par
+
+		Under this identification, $tp^{\text{aff}}(b/a)$ corresponds to $tp^{\text{aff}}(ab)$. As the latter is extrem in $S_{xy}^{\text{aff}}(T)$ and thus in $\pi^{-1}(tp^{\text{aff}}(a))$ the former is extrem in $S_y^{\text{aff}}(a)$.\\
+		\par\leavevmode\par
+		Conversly, suppose $tp(a)\in\mathcal{E}_x(T)$ and $tp^{\text{aff}}(b/a)\in\mathcal{E}_y(a)$. Suppose $tp^{\text{aff}}(ab)=\lambda q_0+(1-\lambda)q_1$ for some $q_0,q_1\in S_{xy}^{\text{aff}}(T)$, we apply $\pi$ : $tp^{\text{aff}}(a)=\lambda\pi(q_0)+(1-\lambda)\pi(q_1)$ and $0<\lambda<1$. Since $tp^{\text{aff}}(a)\in\mathcal{E}_x$ we have $\pi(q_0)=\pi(q_1)=tp^{\text{aff}}(a)$.\\
+		So $q_0,q_1\in\pi^{-1}(tp^{\text{aff}}(a))$. Since $tp^{\text{aff}}(ab)$ is extrem when seen as an element of $\pi^{-1}(tp^{\text{aff}}(a))$ (i.e. $tp^{\text{aff}}b/a)$). We conclude that $q_0=q_1=tp^{\text{aff}}(ab)$. $\square$\\
+
+		\par\leavevmode\par
+
+		\begin{corollary}{} Let $x$ be any tuple of variable. Let $p\in S_x^{\text{aff}}(T)$. Then $p\in\mathcal{E}_x(T)$ if and only if for every finite subvariable $x'\subseteq x$, $\pi_{x'}(p)\in\mathcal{E}_{x'}(T)$.\\
+		\end{corollary}
+
+		\textbf{Proof} : The direct implication is by the proposition $\ref{prop_iff_affine_types}$ (or by the corollary $\ref{corollaryAff}$).\\
+		For the converse, suppose $\pi_{x'}(p)\in\mathcal{E}_{x'}(T),\forall x'\subseteq x$ finite. Suppose $p=\lambda p_0+(1-\lambda)p_1$ for some $p_0,p_1\in S_x^{\text{aff}}(T)$ and $0<\lambda<1$. Then $\pi_{x'}(p)=\lambda\pi_{x'}(p_0)+(1-\lambda)\pi_{x'}(p_1),\forall x'\subseteq x$ finite. So by hypothesis $\pi_{x'}(p_0)=\pi_{x'}(p_1)=\pi_{x'}(p)$. Since formulas only use finitely many variables, we deduce that $p_0=p_1=p$. $\square$.\\
+
+		\par\leavevmode\par
+
+		\begin{definition}{} $X$ a compact convex set. A point $x\in X$ is exposed if there is $\varphi\in \mathcal A(X)$ such that $\{x'\in X\mid\varphi(x')=\mbox{min }\varphi\}=\{x\}$\\
+		\end{definition}
+
+		\begin{remark} {} Every exposed point is extrem.\\
+		\end{remark}
+
+		\begin{lemma}{} If $b\in \dcl^{\text{aff}}(A)$ for some $A\subseteq M$ subset of the structure $M$ and $b\in M^y$ then $tp^{\text{aff}}(b/A)\in\mathcal{E}_y(A)$.\\
+		\end{lemma}
+
+		\textbf{Proof} : The affine functional $\phi(y):=d(y,b)$ on $S_y^{\text{aff}}(A)$ expose $tp^{\text{aff}}(b/A)$.\\
+		\par\leavevmode\par
+		\begin{corollary}{} $M\models T$, let $M_0\subseteq M$ be a dense subset, suppose that $tp^{\text{aff}}(a)\in\mathcal{E}_{x'}(T)$ for every $a\in M_0^{x'}$ and every finite tuple of variables $x'$, then $tp^{\text{aff}}(b)\in\mathcal{E}_x(T)$ for any $b\in M^x$ and any tuples of variables $x$.\\
+		\end{corollary}
+
+
+
+		\textbf{Proof} : It is enough to consider $b\in M^x$ with $x$ finite. Let $(a_n)_{n\in\mathbb{N}}\in(M_0^x)^\mathbb{N}$ be such that $(a_n)_{n\in\mathbb{N}}\rightarrow b$. Let $a=(a_n\mid n\in\mathbb{N})\in M^{x_\mathbb{N}}$ where $x_\mathbb{N}$ is a tuple of disjoint copies of $x$.\\
+		Then $tp^{\text{aff}}\in\mathcal{E}_{x_\mathbb{N}}(T)$ (because $a\in M_0^{x_\mathbb{N}}$). On the other hand, $b\in \dcl^{\text{aff}}(a)$ ($d(x,b)=\mbox{ uniform limit of }(d(x,a_n))_{n\in\mathbb{N}}$). So $tp^{\text{aff}}(b/a)\in\mathcal{E}_{x_\mathbb{N}}(a)$. By the proposition $\ref{prop_iff_affine_types}$. $tp^{\text{aff}}(b)\in\mathcal{E}_x(T)$. $\square$\\
+
+		\par\leavevmode\par
+
+
+		\begin{definition}{} Let $x=(x_i)_{i\in I}$, $p\in S_x^{\text{aff}}(T)$. We say that $p$ enumerate a model if for every affine formula $\varphi(x,y)$ with $y$ a single variable, we have :\\
+			$(\mbox{sup}_y\varphi(x,y))^p=\mbox{sup}_{i\in I}(\varphi(x,x_i)^p)$.\\
+			The collection of types in $S_x^{\text{aff}}(T)$ that enumerate a model will be denoted by $S_x^{M,\text{aff}}(T)$.\\
+			We also denote $\mathcal{E}_x^M(T)=S_x^{M,\text{aff}}(T)\cap\mathcal{E}_x(T)$.\\
+		\end{definition}
+
+
+		\begin{proposition}{} Let $x=(x_i)_{i\in I}$, let $M\models T$, $a\in M^x$, $p=tp^{\text{aff}}(a)$, $A=\{a_i\mid i\in I\}$. The following are equivalent :\\
+			\begin{enumerate}
+				\item $p\in S_x^{M,\text{aff}}(T)$.
+				\item $\overline{A}\preccurlyeq^{\text{aff}}M$.
+			\end{enumerate}
+		\end{proposition}
+
+
+		\textbf{Proof} : Tarski-Vaught. $\square$
+
+		\begin{definition} {} Let T be an affine theory. A model $M\models T$ is extremal if for every finite tuple variable $x$ and $a\in M^x$, we have $tp^{\text{aff}}(a)\in\mathcal{E}_x(T)$.
+		\end{definition}
+
+		\begin{remark}{} Let $x=(x_i)_{i\in I}$, let $M\models T$, $a\in M^x$, $p=tp^{\text{aff}}(a)$, $A=\{a_i\mid i\in I\}$. The following are equivalent :\\
+			\begin{enumerate}
+				\item $p\in\mathcal{E}^M(T)$.
+				\item $\overline{A}$ is an extremal affine submodel ($\overline{A}\preccurlyeq^{\text{aff}}M$).
+
+			\end{enumerate}
+		\end{remark}
+
+		\begin{theorem}{} Let $T$ be an affine theory. Then $T$ admits at least one extremal model. Moreover, every $p\in S_x^{\text{aff}}(T)$ (any $x$) can be realized in an extremal model of $T$.
+		\end{theorem}
+
+
+		\textbf{Proof} :It is enough to prove that for every $p\in\mathcal{E}_x^{\text{aff}}(T)$ there is $y\supseteq x$ and $q\in S_y^{M}(T)$ such that $\pi_x(q)=p$.\\
+		Let $\varphi(x,z)$ be any formula with $z$ a single variable. Let $C_1=\pi_x^{-1}(p)\subseteq S_{xy}^{\text{aff}}(T)$. Since $p$ is extrem, $C_1$ is a closed face. Let $t=(\mbox{sup}_z\varphi(x,z))^p$.\\
+		Let $C_2=\{q\in C_1\mid\varphi(x,z)^q=t\}$ it is a closed face of $C_1$. Let $q$ be any extrem point of $C_2$. Then $q\in\mathcal{E}_{xz}(T)$, $\pi_x(q)=p$, $\varphi(x,z)^q=(\mbox{sup}_z\varphi(x,z))^p$.\\
+
+		Now we proceed by transfinite induction.\\
+		At successor stages we do this construction.\\
+		At limit steps we take the union. $\square$
+
+	\end{flushleft}
+
+
+
+
+
+
+
+
+
+
+
+
+
+	\appendix
+
+
+	\section{Kadison Duality, Giacomo version}\label{kadison}
+
+	\begin{definition}{Unital and positive linear map}
+		Let $A$ be an order unit space.
+		A linear map $T:A\rightarrow A'$ into another order unit space A' is unital if $T(1_A)=1_{A'}$.
+		It is positive if $T(a)\geq0$, for all $a\in A$ (equivalently A is order preserving).
+	\end{definition}
+
+	So a unital positive linear map is precisely a morphism of order unit spaces.
+	A positive unital linear functional $p: A \rightarrow \mathbb{R}$ is called a state.
+	The collection of all states of A is denoted by $\mathcal S(A)$, subset of $A^*$.
+
+	\begin{remark}{}
+		A state has norm $1$: $$\norm{p}=\sup_{\norm{a}\leq 1} |p(a)| = 1$$ because $p(1)=1$ and as $a \leq \norm{a}\cdot 1$ and $p$ is order preserving a linear $p(a) \leq \norm{a}\cdot p(1) = \norm{a}$.
+	\end{remark}
+
+	In fact, for a linear map $p: A \rightarrow \mathbb R$, TFAE:
+	\begin{itemize}
+		\item[-] $p$ is unital and complete (i.e. a state);
+		\item[-] $p$ is unital of norm $1$;
+		\item[-] $p$ is positive of norm $1$.
+	\end{itemize}
+
+	Therefore $\mathcal S(A)$ is contained in the sphere of $A^*$ and it is closed (in the weak$^*$ topology.
+	The condition $p(1_A)$ is closed.
+
+	Hence $S(A)$ is a compact subset of $(A^*, \omega^*)$, by Banach-Alaoglu.
+
+	Moreover, $S(A)$ is convex: if $p=\lambda p_0 + (1-\lambda) p_1$, $p_0,p_1\in S(A)$.
+	Then:
+	\begin{itemize}
+		\item[-] $p$ is linear;
+		\item[-] $p(1_A) = \lambda p_0(1-A) + (1-\lambda) p_1(1_A)=1$;
+		\item[-] positive, because $\lambda \geq 0$ and $(1-\lambda)\geq 0$ and $p_0,p_1$ positive.
+	\end{itemize}
+
+	Therefore $\mathcal S(A)$ is a compact convex set.
+	\\
+	\\
+	Conversely, given a compact convex set $X$, the vector space $\mathcal A (X) $ of real-valued affine continuous functions on $X$ forms an order unit space with its natural unit order.
+
+	\begin{remark}{}
+		$\mathcal{A} (X) \subset \mathcal{C} (X)$ is an order unit space.
+	\end{remark}
+
+	We hence have obtained a funtorial duality: for morphisms $\varphi: A \rightarrow B$ we have the dual $\varphi^*: \mathcal S(B) \rightarrow \mathcal S(A)$ contnuous and affine.
+	Furthermore, for a continuous affine function $f:X\rightarrow Y$, we have a morphism of order unit spaces $f_{\forall}: \mathcal A (Y)\rightarrow \mathcal A (X)$.
+
+	\begin{theorem}{Kadison's duality}\label{kadison}
+		The contravariant functors $A \mapsto \mathcal S(A), \varphi \mapsto \varphi^*$ and $X \mapsto \mathcal A (X), f \mapsto f_{\forall}$ define a duality between the category of complete order unit spaces and the category of compact convex sets.
+	\end{theorem}
+
+	\begin{lemma}{}
+		Let $A$ be an order unit space.
+		\begin{enumerate}
+			\item The positive cone $A^+ = \{ a \in A, a \geq 0\}$ is closed (in $\norm{\cdot}$) and convex;\label{lemma1}
+			\item For every $a\in A$, $a\in A^+$ if and only if $p(a) \geq 0 $, for all $p\in\mathcal S (A)$;  \label{lemma2}
+			\item For every $a\in A$, $\norm{a} = \sup_{p\in \mathcal S(A)} |p(a)|$.\label{lemma3}
+		\end{enumerate}
+	\end{lemma}
+
+	\begin{proof}
+
+		$\ref{lemma1}$ If $a\notin A^+$ then $\{n(-a) : n\in \mathbb N\}$  is not bounded from above.
+		Otherwise by Archimedianity, $-a\geq 0 $ so $a\in A^+$.
+		So there is $n\in \mathbb N$ such that $-na \geq 1$ therefore $\lambda =\inf \{\lambda'\in\mathbb R: -\lambda' \cdot 1 < a\}> 0$.
+		But then if $\norm{a-b}<\frac{1}{2}\lambda$, then $b\notin A^+$ (otherwise $a>b-\frac{1}{2}\lambda\geq-\frac{1}{2}\lambda$).
+		This shows that $A \setminus A^+$ is open in norm and $A^+$ is closed.
+		\\
+		$\ref{lemma2}$ If $a\in A^+$, then $p(a)\geq 0$ because states are positive by Def.
+		If $a\notin A^+$, then by \ref{lemma1} and Hahn-Banach separation theorem, there are $\phi \in A^*$ and $r\in\mathbb R$ such that $\phi(a)< r$ and $\phi(b) > r$, $\forall b\in A^+$.
+		\\As $0\in A^+, r<0$.
+		\\We claim that $\phi$ is positive, otherwise $\exists b \in A^+: \phi(b) < 0 $ implies $\phi(nb) = n\phi(b) > r, \forall n$.
+		We get $\phi(b) > \frac{r}{n}$, absurd.
+		\\$\phi(1)>0$, because $-\norm{a}\cdot 1 \leq a$ implies $
+		\phi(-\norm{a}\cdot 1) \leq \phi(a)
+		\implies -\norm{a}\cdot\phi( 1) \leq \phi(a)<r<0\\
+		\implies \phi(1) > 0 $.
+		\\Now take $p\in\mathcal S(A)$ given by $p(c)=\phi^{-1}(1)\phi(c)$ for all $c\in C$.
+		Then $p(a) < 0$ as desired.
+		\\
+		$\ref{lemma3}$ $|p(a)| \geq \norm{p}\cdot \norm{a} = \norm{a}$ so $\sup_{p \in \mathcal S (A)}\leq \norm{a}$.
+		For the converse we assume that $\norm{a} = \inf \{ \lambda \in \mathbb R : a \leq \lambda \cdot 1\}$ (otherwise consider $-a$).
+		\\For any $\epsilon > 0, (\norm{a}-\epsilon)\cdot 1 - a \notin A^+$.
+		By $\ref{lemma3}$, there is $p\in \mathcal{S}(A)$ such that $p((\norm{a}-\epsilon)\cdot 1 - a)<0$ i.e. $\norm{a}-\epsilon<p(a)$ and we are done.
+	\end{proof}
+
+	Given a compact Hausdorff set $X$ we denote by $\mu_1(X) = \mathcal{S(C}(X))$, the state space of the order unit space of real-valued continuous functions of $X$.
+	Its elements are called Radon probability measure on $X$.
+
+	\begin{theorem}{Riesz-Markov-Kakutani representation theorem}
+		Let $X$ be a compact Hausdorff space.
+		Then for every positive $\phi\in\mathcal C(X)^*$ there is a unique Borel regural real finite measure $\mu_\phi$ on X such that $\phi(f)= \mu_\phi(f) = \int_X f d\mu_\phi$, for all $f \in \mathcal C(X)$.\\
+		In particular, $\phi \in \mu_1(X)$ if and only if $\mu_\phi$ is a probability measure.
+	\end{theorem}
+
+	\begin{theorem}{Hahn decomposition}
+		Every finite signed measure $\mu$ can be written uniquely as $\mu=\mu^+-\mu^-$ where $\mu^+,\mu^-$ are ordinary finite measure.
+	\end{theorem}
+
+	\begin{corollary}{Hahn decomposition + Riesz}\label{hahnriesz}
+		Every $\phi\in\mathcal C(X)^*$ can be written as $\phi=\phi^+-\phi^-$ with $\phi^+,\phi^-$ positive linear functionals and so also as $\phi = \lambda_0\mu_0-\lambda_1\mu_1$ with $\lambda_0,\lambda_1 \geq 0$, $\mu_0,\mu_1\in \mu_1(X) $.
+	\end{corollary}
+
+	\begin{remark}{}
+		The compact convex set $\mu_1(X)$ has some remarkble properties:
+		\begin{itemize}
+			\item[-] the set $\mathcal E (\mu_1(X))$ of its extreme points is closed: in fact the extreme points of $\mu_1(X)$ are the Dirac measure $\delta_x$ for $x\in X$.
+			\item[-] The map $X\rightarrow \mathcal E (\mu_1(X)), x \mapsto \delta_x$ is an homomorphism. In particular $\mu_1(X) = \overline {co}(A)$.
+			\item[-] $\mu_1(X)$ is a Choquet simplex: i.e. every point of the convex set can be represented by a unique boundary measure.
+		\end{itemize}
+	\end{remark}
+
+	\begin{proposition}{}
+		Let X be a compact convex set.
+		Then for every $\mu\in \mu_1(X)$ there exists a unique point $R(\mu)\in X$ called baricenter of $\mu$ with the property that:
+		$$\int_X f d\mu = f(R(\mu))$$
+		for all $f \in \mathcal A(X)$.
+		The map $R: \mu_1(X) \rightarrow X, \mu \mapsto R(\mu)$ is continuous and affine.
+	\end{proposition}
+
+	\begin{proof}
+
+		On $co(X)$ define $R(\sum_{i<n} \lambda_i\delta_{x_i}) = \sum_{i<n} \lambda_i x_i$.
+		Then show that this can be extendend by continuity (exercise).
+
+	\end{proof}
+
+	\begin{proposition}{}
+		Let X be a compact convex set.
+		For each $x\in X$ let $\hat x \in \mathcal A (X)^*$ be the evaluation map $\hat x(f) = f(x)$.
+		Then for every $\phi\in  \mathcal A (X)$ there exist $\lambda_0,\lambda_1\geq 0$ and $x_0,x_1\in X$ such that $\phi = \lambda_0\hat{x_0}-\lambda_1\hat{x_1}$.
+	\end{proposition}
+
+	\begin{proof}
+
+		By Hahn-Banach, $\phi$ may be extended to $\tilde \phi\in \mathcal C(X)^*$.
+		By Corollary $\ref{hahnriesz}$, $\phi = \lambda_0\mu_0-\lambda_1\mu_1$ for some $\lambda_0,\lambda_1\geq 0$ and $\mu_0,\mu_1\in\mu_1(X).$
+		Let $x_0=R(\mu_0), x_1=R(\mu_1)$.
+		Thus for $f\in \mathcal A (X)$.
+		Hence $\phi(f) = \tilde{\phi}(f) = \lambda_0\mu_0(f)-\lambda_1\mu_1(f) = \lambda_0f(x_0)-\lambda_1 f(x_1) = (\lambda_0\hat x_0-\lambda_1\hat x_1)(f)$.
+	\end{proof}
+
+	\begin{theorem}{Stone-Weierstrass}
+		Let $X$ be a compact convex set.
+		Let $L\subseteq \mathcal A(X)$ be an order unit subspace that separates points of $X$.
+		Then $L$ is dense uniformely in $\mathcal A(X)$.
+	\end{theorem}
+
+	\begin{proof}
+		We may assume $L$ is closed.
+		If there is $f\in \mathcal A(X) \backslash L$ by Hahn-Banach there is $\phi\in \mathcal A(X)^*$ such that $\phi(\ell)=0$ for all $\ell\in L$ and $\phi(f) > 0$.
+		As $L$ separates points, there is $\ell\in L$ such that $\ell(x_0) \neq \ell(x_1)$.
+		But $0=\phi(\ell) = \lambda\ell(x_0)-\lambda\ell(x_1)$. Contradiction.
+	\end{proof}
+
+	%end of 28/03 lecture
+	%begin of 2/04 lecture
+
+	Recall that $\mathcal S(A)$ is a closed convex subset of the unit ball $A^*$ and that we observed that it is a compact convex set.
+	In order to prove the Kadison's duality (Theorem \ref{kadison}), we need two more lemmas:
+
+	\begin{lemma}{}\label{lemmakadison1}
+		Let $X$ be a compact set.
+		Then for every $p\in\mathcal E(X)$ the sets of the form $\llbracket\varphi > 0 \rrbracket = \{\rho\in X : \varphi(\rho) > 0\}$ for $\varphi \in \mathcal A(X)$ with $\varphi(p) > 0$ form a basis of neighborhood of $p$.
+	\end{lemma}
+
+	\begin{proof}
+		Let $\mathcal U$ be an open neighborhood of $p$.
+		Let $C = \overline{co}(X\backslash\mathcal U)$.
+		If $p\in C$, then $p\in\mathcal E(C)$, because $p\in \mathcal E(X)$.
+		By Milman's Theorem $\ref{milman}$, $\mathcal E(C) \subset \overline{X\backslash\mathcal U} = X \backslash \mathcal U$.
+		But $p\notin X\backslash \mathcal U$.
+		By Hahn-Banach, there exists $\varphi\in\mathcal A(X)$ such that $\varphi(p)>0$ and $\varphi (\rho) \leq 0$ for all $\rho \in C$.
+		So $\llbracket\varphi > 0 \rrbracket \subseteq \mathcal U $.
+	\end{proof}
+
+
+	\begin{lemma}{}\label{lemmakadison2}
+		Let $X, Y$ be compact convex sets.
+		Let $\pi: X\rightarrow Y$ be continuous and affine.
+		Then $\pi$ is surjective if and only if the image of $\pi$ intersects any non-empty half space $\llbracket\varphi > 0 \rrbracket$ where $\varphi\in \mathcal A(Y)$.
+	\end{lemma}
+
+	\begin{proof}
+		By the previous lemma $\ref{lemmakadison1}$, if $\Im\pi \cap \llbracket\varphi > 0 \rrbracket$, for all $\phi\in \mathcal A (Y)$ such that $\llbracket\varphi > 0 \rrbracket\neq \empty$, then $\Im\pi$ is dense in $\mathcal E(Y)$.
+		But it is closed, hence $\Im\pi\supseteq\mathcal E(X)$.
+		Since $\im\pi$ is convex and compact ($\pi$ is affine), by Krein Milman, $\im\pi=Y$, because $Y  = \overline{co}(\mathcal E(X)) \subseteq \overline{co}(\im\pi) = \Im\pi$.
+	\end{proof}
+
+	Now let us prove the Kadison's duality theorem $\ref{kadison}$
+	\begin{proof}
+		Let us consider
+		$$\text{hat}: A \rightarrow \mathcal A(\mathcal S(A)), a \mapsto \hat a : p \mapsto p(a)$$
+		\begin{itemize}
+			\item \textit{hat is injective} and isometric, (where $\mathcal A(\cdot)$ convex and the sup norm is $\norm{f} = \sup_{p\in \mathcal S(A)}|f(p)|$). By the lemma $\ref{emmakadison2}$.
+			\item \textit{hat is surjective}: by Stone Weierstrass for order unit spaces, completeness of A and the fact that hat is isometric.
+			\item \textit{hat$^{-1}$ is order preserving}: by the Lemma $\ref{lemma2}$.
+		\end{itemize}
+		Let us consider
+		$$\pi: X \rightarrow \mathcal S(\mathcal A(X))\subseteq \mathcal A(X)^*, p \mapsto \pi p : \varphi \mapsto \varphi(p)$$
+		\begin{itemize}
+			\item \textit{$\pi$ affine continuous}
+			\item \textit{$\pi$ is injective} by Hahn-Banach.
+			\item \textit{$\pi$ is surjective} by the Lemma $\ref{lemma2}$: in fact we see that $\Im \pi \cap \llbracket\varphi > 0 \rrbracket \neq \empty$ whenever $\llbracket\varphi > 0 \rrbracket \neq \empty$ and $\varphi\in\mathcal A (\mathcal (S(\mathcal A(X)) = \mathcal A(X)$.
+			If not, then $\exists \varphi $  such that $\pi(x)(\varphi)\leq 0, \forall x$ implies $\varphi \leq 0$.
+			Take $\llbracket\varphi > 0 \rrbracket$. Then $\varphi>0$, but also $\varphi \leq 0$ because $p$ is positive and $\varphi \leq 0$. contradiction.
+		\end{itemize}
+	\end{proof}
+
+
+	\section{Types Space in Affine Logic}
+	Let $\mathcal L$ be a metric language.
+	Then for every tuple of variables $x$, the space $\mathcal L^{\text{aff}}_{x}/\equiv$ is an order unit space.
+	More generally if $T$ is affine $\mathcal L$-theory and we define $\varphi \leq_T \psi$.
+	If $T\models \varphi \leq \psi$ and $\varphi \equiv_T \psi$ if $\varphi \leq_T \psi$ and $\varphi \geq_T \psi$, then $\mathcal L_x^{\textit{aff}}/\equiv_T$ is an order unit space.
+
+	We define $S_x^{\text{aff}}(T) = S(L^{\text{aff}}_{x}/\equiv_T)$.
+
+	If $T_0 \subseteq T_1$, then we have an epimorphism of the order unit spaces:
+	$$L^{\text{aff}}_{x}/\equiv_{T_0} \rightarrow L^{\text{aff}}_{x}/\equiv_{T_1}$$
+
+	and then an embedding $S_x^{\text{aff}}(T_1)\subseteq S_x^{\text{aff}}(T_0)$.
+	If $\overline{L^{\text{aff}}_{x}(T)}$ denotes the set of the affine definable predicates in models of $T$, then we may identify $\overline{L^{\text{aff}}_{x}(T)} \sim \mathcal A (S_x^{\text{aff}}(T))$. \newline
+	If $M\models T, a\in M^x$, then $\text{tp}^{\text{aff}}(a)\in S_x^{\text{aff}}(T)$ is the state given by $[\varphi]_{\equiv_T}\rightarrow \varphi^M(a)$, $p\in S_x^{\text{aff}}(T)$ is realised in $M$ if $\exists a\in M^x$ such that $p = \text{tp}^{\text{aff}}(a)$.
+
+	\begin{lemma}{}
+		Every $p\in S_x^{\text{aff}}(T)$ is realised is some model of $T$.
+	\end{lemma}
+	\begin{proof}
+		Compactness theorem for affine logic.
+	\end{proof}
+
+
+\end{document}
